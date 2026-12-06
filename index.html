@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<!-- 由 build_pages_data.py 從 index.html + pages_api.js 產生，請勿直接修改這個檔案 -->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台灣產業登記分析</title>
+<style>
+:root{
+  color-scheme: light;
+  --surface-0:#f4f3f0; --surface-1:#fcfcfb; --surface-2:#ffffff;
+  --ink-1:#0b0b0b; --ink-2:#52514e; --ink-3:#8a8983;
+  --rule:#e2e1dc; --rule-2:#efeee9;
+  --nav:#14243c; --nav-ink:#e8eaef; --nav-ink-2:#9aa6ba;
+  --pos:#2a78d6; --neg:#e34948; --accent:#1baf7a; --warn:#eda100;
+  --seq-1:#86b6ef; --seq-2:#5598e7; --seq-3:#2a78d6; --seq-4:#1c5cab;
+  --seq-5:#104281;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.1);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --surface-0:#101010; --surface-1:#1a1a19; --surface-2:#212120;
+    --ink-1:#ffffff; --ink-2:#c3c2b7; --ink-3:#8f8e86;
+    --rule:#33332f; --rule-2:#282826;
+    --nav:#0c1728; --nav-ink:#e8eaef; --nav-ink-2:#8b98ad;
+    --pos:#3987e5; --neg:#e66767; --accent:#199e70; --warn:#c98500;
+    --seq-1:#184f95; --seq-2:#256abf; --seq-3:#3987e5; --seq-4:#6da7ec;
+    --seq-5:#b7d3f6;
+    --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --surface-0:#101010; --surface-1:#1a1a19; --surface-2:#212120;
+  --ink-1:#ffffff; --ink-2:#c3c2b7; --ink-3:#8f8e86;
+  --rule:#33332f; --rule-2:#282826;
+  --nav:#0c1728; --nav-ink:#e8eaef; --nav-ink-2:#8b98ad;
+  --pos:#3987e5; --neg:#e66767; --accent:#199e70; --warn:#c98500;
+  --seq-1:#184f95; --seq-2:#256abf; --seq-3:#3987e5; --seq-4:#6da7ec;
+  --seq-5:#b7d3f6;
+  --shadow:0 1px 2px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface-0);color:var(--ink-1);
+  font:14px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,
+       "Segoe UI",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* ── 版面 ─────────────────────────────────────────── */
+header{background:var(--nav);color:var(--nav-ink);padding:14px 24px 0;
+  position:sticky;top:0;z-index:50}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+  padding-bottom:12px}
+.brand h1{font-size:16px;font-weight:650;margin:0;letter-spacing:.02em}
+.brand .sub{font-size:12px;color:var(--nav-ink-2)}
+.brand .spacer{flex:1}
+.brand button{background:transparent;border:1px solid #ffffff2e;color:var(--nav-ink);
+  border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer;font-family:inherit}
+.brand button:hover{background:#ffffff14}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{background:transparent;border:0;border-bottom:2px solid transparent;
+  color:var(--nav-ink-2);padding:9px 14px;font-size:13px;cursor:pointer;
+  white-space:nowrap;font-family:inherit;font-weight:500}
+nav button:hover{color:var(--nav-ink)}
+nav button[aria-selected="true"]{color:#fff;border-bottom-color:var(--pos)}
+nav button .n{font-size:10px;opacity:.55;margin-right:5px;font-variant-numeric:tabular-nums}
+
+.wrap{display:grid;grid-template-columns:260px 1fr;gap:0;align-items:start}
+@media(max-width:1000px){.wrap{grid-template-columns:1fr}}
+
+/* ── 篩選側欄 ──────────────────────────────────────── */
+aside{background:var(--surface-1);border-right:1px solid var(--rule);
+  padding:18px 16px 60px;position:sticky;top:88px;max-height:calc(100vh - 88px);
+  overflow-y:auto}
+@media(max-width:1000px){aside{position:static;max-height:none;border-right:0;
+  border-bottom:1px solid var(--rule)}}
+aside h2{font-size:11px;text-transform:uppercase;letter-spacing:.09em;
+  color:var(--ink-3);margin:0 0 14px;font-weight:650}
+.fgroup{margin-bottom:18px}
+.fgroup>label{display:block;font-size:12px;font-weight:600;color:var(--ink-2);
+  margin-bottom:6px}
+select,input[type=text],input[type=number]{width:100%;padding:6px 8px;
+  border:1px solid var(--rule);border-radius:6px;background:var(--surface-2);
+  color:var(--ink-1);font:13px/1.4 inherit;font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--pos);outline-offset:-1px}
+.seg{display:flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.seg button{flex:1;background:var(--surface-2);border:0;padding:6px 4px;font-size:13px;
+  cursor:pointer;color:var(--ink-2);font-family:inherit}
+.seg button[aria-pressed="true"]{background:var(--pos);color:#fff;font-weight:600}
+.picker{border:1px solid var(--rule);border-radius:6px;background:var(--surface-2)}
+.picker .search{border:0;border-bottom:1px solid var(--rule-2);border-radius:6px 6px 0 0}
+.picker .list{max-height:210px;overflow-y:auto;padding:2px}
+.picker .list label{display:flex;gap:7px;align-items:center;padding:4px 6px;
+  font-size:12.5px;border-radius:4px;cursor:pointer;line-height:1.3}
+.picker .list label:hover{background:var(--rule-2)}
+.picker .list input{margin:0;flex-shrink:0;accent-color:var(--pos)}
+.picker .list .cnt{margin-left:auto;color:var(--ink-3);font-size:11px;
+  font-variant-numeric:tabular-nums;flex-shrink:0}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chip{background:var(--pos);color:#fff;border-radius:11px;padding:2px 7px;
+  font-size:11px;display:inline-flex;align-items:center;gap:4px}
+.chip button{background:none;border:0;color:#fff;cursor:pointer;padding:0;
+  font-size:13px;line-height:1;opacity:.8}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hint{font-size:11px;color:var(--ink-3);margin-top:5px;line-height:1.45}
+.btn{width:100%;padding:8px;border-radius:6px;border:1px solid var(--rule);
+  background:var(--surface-2);color:var(--ink-2);font-size:13px;cursor:pointer;
+  font-family:inherit}
+.btn:hover{background:var(--rule-2)}
+.btn.primary{background:var(--pos);border-color:var(--pos);color:#fff;font-weight:600}
+
+/* ── 內容 ─────────────────────────────────────────── */
+main{padding:22px 26px 80px;min-width:0}
+.page{display:none}.page.on{display:block}
+.phead{margin-bottom:18px}
+.phead h2{font-size:20px;margin:0 0 4px;letter-spacing:-.01em;font-weight:680}
+.phead p{margin:0;color:var(--ink-2);font-size:13px;max-width:78ch}
+
+.card{background:var(--surface-2);border:1px solid var(--rule);border-radius:10px;
+  padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card>h3{font-size:13.5px;margin:0 0 2px;font-weight:650}
+.card>.cap{font-size:12px;color:var(--ink-3);margin:0 0 14px}
+
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));
+  margin-bottom:14px}
+.kpi{background:var(--surface-2);border:1px solid var(--rule);border-radius:10px;
+  padding:13px 15px;box-shadow:var(--shadow)}
+.kpi .k{font-size:11px;color:var(--ink-3);letter-spacing:.03em;margin-bottom:5px;
+  font-weight:600;text-transform:uppercase}
+.kpi .v{font-size:25px;font-weight:660;letter-spacing:-.025em;line-height:1.1;
+  font-variant-numeric:tabular-nums}
+.kpi .d{font-size:11.5px;color:var(--ink-2);margin-top:3px}
+.kpi .d.up{color:var(--pos)}.kpi .d.dn{color:var(--neg)}
+
+.insight{background:var(--surface-1);border-left:3px solid var(--pos);
+  border-radius:0 7px 7px 0;padding:11px 14px;font-size:13px;color:var(--ink-2);
+  margin-top:12px;line-height:1.6}
+.insight b{color:var(--ink-1);font-weight:640}
+
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);
+  margin-bottom:10px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:7px 9px;text-align:right;border-bottom:1px solid var(--rule-2);
+  white-space:nowrap}
+th{color:var(--ink-3);font-weight:600;font-size:11px;text-transform:uppercase;
+  letter-spacing:.04em;position:sticky;top:0;background:var(--surface-2)}
+th[data-s]{cursor:pointer;user-select:none}
+th[data-s]:hover{color:var(--ink-1)}
+th:first-child,td:first-child{text-align:left}
+td.t{text-align:left}
+tbody tr:hover{background:var(--rule-2)}
+.tw{overflow:auto;max-height:560px;border:1px solid var(--rule);border-radius:8px}
+.bar-cell{position:relative}
+.bar-cell i{position:absolute;left:0;top:50%;transform:translateY(-50%);
+  height:15px;background:var(--seq-2);border-radius:0 3px 3px 0;z-index:0;opacity:.55}
+.bar-cell span{position:relative;z-index:1}
+
+svg{display:block;width:100%;overflow:visible}
+.gridline{stroke:var(--rule-2);stroke-width:1}
+.axis{stroke:var(--rule);stroke-width:1}
+.axis-t{fill:var(--ink-3);font-size:10.5px;font-variant-numeric:tabular-nums}
+.axis-l{fill:var(--ink-2);font-size:11px}
+.dlabel{fill:var(--ink-1);font-size:11px;font-weight:600;
+  font-variant-numeric:tabular-nums}
+.hit{fill:transparent;cursor:pointer}
+.scroll-x{overflow-x:auto}
+
+#tip{position:fixed;pointer-events:none;z-index:200;background:var(--surface-2);
+  border:1px solid var(--rule);border-radius:7px;padding:8px 11px;font-size:12px;
+  box-shadow:0 4px 14px rgba(16,24,40,.14);opacity:0;transition:opacity .1s;
+  max-width:260px}
+#tip.on{opacity:1}
+#tip .th{font-weight:660;margin-bottom:5px;font-size:12.5px}
+#tip .tr{display:flex;gap:12px;justify-content:space-between;line-height:1.65}
+#tip .tr b{font-variant-numeric:tabular-nums;font-weight:600}
+#tip i{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:5px}
+
+.loading{padding:44px;text-align:center;color:var(--ink-3);font-size:13px}
+.err{padding:14px;background:#e3494812;border:1px solid var(--neg);
+  border-radius:8px;color:var(--neg);font-size:13px}
+.note{font-size:12px;color:var(--ink-3);margin-top:9px;line-height:1.5}
+.grid2{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;
+  margin-top:11px;font-size:12.5px;color:var(--ink-2)}
+.pager button{padding:5px 11px;border:1px solid var(--rule);border-radius:6px;
+  background:var(--surface-2);cursor:pointer;color:var(--ink-2);font-family:inherit}
+.pager button:disabled{opacity:.4;cursor:default}
+.quad-lbl{fill:var(--ink-3);font-size:10.5px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.05em}
+.period{font-size:11.5px;color:var(--ink-3);margin-top:6px}
+.period b{color:var(--ink-2);font-weight:600}
+details.limits{margin-top:26px;border-top:1px solid var(--rule);padding-top:12px;
+  font-size:12px;color:var(--ink-2)}
+details.limits summary{cursor:pointer;font-weight:600;color:var(--ink-2)}
+details.limits ul{margin:8px 0 0;padding-left:18px;line-height:1.7;max-width:96ch}
+.ind-cell{max-width:260px;overflow:hidden;text-overflow:ellipsis}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>台灣產業登記分析</h1>
+    <span class="sub" id="sub">載入中…</span>
+    <span class="spacer"></span>
+    <button id="theme">◐ 深色</button>
+  </div>
+  <nav id="nav"></nav>
+</header>
+
+<div class="wrap">
+<aside>
+  <h2>分析範圍</h2>
+
+  <div class="fgroup">
+    <label>登記別</label>
+    <div class="seg" id="kind">
+      <button data-v="公司" aria-pressed="true">公司</button>
+      <button data-v="商業" aria-pressed="false">行號</button>
+    </div>
+    <div class="hint" id="kindHint">公司登記：實收資本額與解散日期皆有登記</div>
+  </div>
+
+  <div class="fgroup">
+    <label>產業別 <span class="hint" style="font-weight:400">（不選＝全部）</span></label>
+    <div class="picker">
+      <input class="search" type="text" id="indSearch" placeholder="搜尋產業…">
+      <div class="list" id="indList"></div>
+    </div>
+    <div class="chips" id="indChips"></div>
+  </div>
+
+  <div class="fgroup">
+    <label>縣市</label>
+    <div class="picker">
+      <div class="list" id="cityList" style="max-height:150px"></div>
+    </div>
+  </div>
+
+  <div class="fgroup">
+    <label>觀察期間</label>
+    <div class="row2">
+      <select id="yFrom"></select>
+      <select id="yTo"></select>
+    </div>
+    <div class="hint" id="yearHint">登記清冊自 2013-02 起，2013 年以前的年度存量無法回推。
+      年度比較只用完整年度。</div>
+  </div>
+
+  <div class="fgroup">
+    <label>營運狀態</label>
+    <div class="seg" id="susp">
+      <button data-v="" aria-pressed="true">全部</button>
+      <button data-v="operating" aria-pressed="false">營業中</button>
+      <button data-v="suspended" aria-pressed="false">停業</button>
+      <button data-v="inactive" aria-pressed="false">非營業</button>
+    </div>
+    <div class="hint">依財政部稅籍狀態，比商業司的登記狀態更貼近實際。
+      停業是暫時的、可復業，和「解散」不同。</div>
+  </div>
+
+  <div class="fgroup" id="capGroup">
+    <label id="capLabel">實收資本額（元）</label>
+    <div class="row2">
+      <input type="number" id="capMin" placeholder="最低">
+      <input type="number" id="capMax" placeholder="最高">
+    </div>
+  </div>
+
+  <div class="fgroup">
+    <button class="btn primary" id="apply">套用篩選</button>
+    <button class="btn" id="reset" style="margin-top:7px">重設</button>
+  </div>
+</aside>
+
+<main id="main"></main>
+</div>
+<footer style="padding:22px 26px 46px;color:var(--ink-3);font-size:12px;
+               border-top:1px solid var(--rule);line-height:1.7">
+  <b style="color:var(--ink-2)">資料來源</b>：
+  經濟部商業發展署（原商業司）「商工行政資料開放平臺」公司／商業登記資料、
+  財政部財政資訊中心「全國營業(稅籍)登記資料集」。
+  依政府資料開放授權條款（Open Government Data License）第 1 版利用。<br>
+  <span id="footnote"></span>
+</footer>
+<div id="tip"></div>
+
+<script type="module">
+import * as duckdb from 'https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.29.0/+esm';
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const SEQ = ['--seq-1','--seq-2','--seq-3','--seq-4','--seq-5'];
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+const nf = new Intl.NumberFormat('zh-TW');
+const fmt  = n => (n==null||isNaN(n)) ? '–' : nf.format(Math.round(n));
+const pct  = (n,d=1) => (n==null||isNaN(n)) ? '–' : (n*100).toFixed(d)+'%';
+const pctv = (n,d=1) => (n==null||isNaN(n)) ? '–' : n.toFixed(d)+'%';
+const sign = n => (n==null||isNaN(n)) ? '–' : (n>0?'+':'')+nf.format(Math.round(n));
+function money(n){
+  if(n==null||isNaN(n)) return '–';
+  const a=Math.abs(n);
+  // 數千億以上再帶小數沒有意義，改成整數加千分位
+  if(a>=1e12) return (n/1e12).toFixed(2)+' 兆';
+  if(a>=1e8){ const v=n/1e8;
+    return (Math.abs(v)>=100 ? nf.format(Math.round(v)) : v.toFixed(1))+' 億'; }
+  if(a>=1e4)  return nf.format(Math.round(n/1e4))+' 萬';
+  return nf.format(n);
+}
+
+// ── 狀態 ───────────────────────────────────────────
+const S = {
+  meta:null, kind:'公司', industries:new Set(), cities:new Set(),
+  yFrom:2013, yTo:9999, capMin:null, capMax:null, suspend:'',
+  page:'p1', dPage:1, dSort:'capital_desc', dKeyword:'',
+  cache:{}
+};
+const filters = () => ({
+  kind:S.kind, industries:[...S.industries], cities:[...S.cities],
+  capital_min:S.capMin, capital_max:S.capMax,
+  year_from:S.yFrom, year_to:S.yTo, suspend:S.suspend
+});
+const key = (ep,extra) => ep+'|'+JSON.stringify(filters())+'|'+(extra||'');
+
+// ==== API:BEGIN ====
+// GitHub Pages 靜態版的查詢層。
+//
+// build_pages_data.py 會用這一段取代 index.html 裡 API:BEGIN ~ API:END 之間的
+// 後端查詢層，產生 github_pages/index.html。介面程式碼兩版共用，所以這裡回傳的
+// 資料結構必須和 server.py 的各個 /api/* 完全一致；計算口徑也逐一對照 server.py
+// （公司層級去重、只用完整年度、Kaplan-Meier、實收資本額）。
+//
+// 資料是「一列一家」的明細（不含統編、名稱、負責人、地址），所以多選產業時
+// 也能和後端一樣精確去重。
+const STATIC = true;
+const BOOT_FAIL = '資料載入失敗。若是在本機預覽，請用 http 開啟'
+  + '（例如 <code>python -m http.server --directory github_pages</code>），'
+  + '不能直接雙擊 index.html。';
+
+let CONN = null, M = null;
+const lit = s => "'" + String(s).replace(/'/g, "''") + "'";
+const int = n => Math.trunc(Number(n) || 0);
+
+async function sql(qs){
+  const r = await CONN.query(qs);
+  return r.toArray().map(row => {
+    const o = row.toJSON();
+    // Arrow 的 BIGINT 會是 BigInt，不轉的話 a + b 會變字串串接或直接丟錯
+    for(const k in o){
+      const v = o[k];
+      if(typeof v === 'bigint' || ArrayBuffer.isView(v)) o[k] = Number(v);
+    }
+    return o;
+  });
+}
+const one = async qs => (await sql(qs))[0] || {};
+
+async function initDB(say){
+  say('載入查詢引擎…');
+  const bundle = await duckdb.selectBundle(duckdb.getJsDelivrBundles());
+  const wurl = URL.createObjectURL(new Blob(
+    [`importScripts("${bundle.mainWorker}");`], {type:'text/javascript'}));
+  const worker = new Worker(wurl);
+  const db = new duckdb.AsyncDuckDB(
+    new duckdb.ConsoleLogger(duckdb.LogLevel.ERROR), worker);
+  await db.instantiate(bundle.mainModule, bundle.pthreadWorker);
+  URL.revokeObjectURL(wurl);
+  CONN = await db.connect();
+
+  say(`載入資料（約 ${M.data_mb} MB）…`);
+  // 整個檔案抓成 buffer 再交給 DuckDB，不用 registerFileURL：
+  // 那會走 HTTP Range 請求，python -m http.server 預覽時不支援。
+  const base = new URL('./data/', location.href).href;
+  const files = ['firm', 'firm_ind'];
+  await Promise.all(files.map(async t => {
+    const res = await fetch(`${base}${t}.parquet?v=${M.built_at}`);
+    if(!res.ok) throw new Error(`載入 ${t}.parquet 失敗（HTTP ${res.status}）`);
+    await db.registerFileBuffer(`${t}.parquet`, new Uint8Array(await res.arrayBuffer()));
+  }));
+
+  say('建立索引…');
+  const END = `DATE '${M.data_end}'`;
+  // 衍生欄位和 server.py 建 firm 表時一模一樣
+  await CONN.query(`CREATE TABLE firm AS
+    SELECT *,
+      CASE WHEN km_ok THEN CAST(floor(date_diff('day', 設立日,
+           CASE WHEN km_e THEN 消滅日 ELSE ${END} END) / 30.436875) AS INTEGER) END AS km_t
+    FROM (
+      SELECT *, CAST(year(設立日) AS SMALLINT) AS 設立年,
+             CAST(year(消滅日) AS SMALLINT) AS 消滅年,
+             (稅籍狀態 = '停業中') AS 停業中,
+             (狀態組 <> '存續' AND 消滅日 IS NOT NULL AND 消滅日 <= ${END}) AS km_e,
+             (設立日 IS NOT NULL AND year(設立日) >= ${M.min_year} AND 設立日 <= ${END}
+              AND (狀態組 = '存續' OR 消滅日 IS NOT NULL)
+              AND (消滅日 IS NULL OR 消滅日 >= 設立日)) AS km_ok
+      FROM 'firm.parquet')`);
+  await CONN.query(`CREATE TABLE firm_ind AS SELECT * FROM 'firm_ind.parquet'`);
+}
+
+async function loadMeta(say){
+  say('載入中…');
+  const r = await fetch('./data/meta.json', {cache:'no-cache'});
+  if(!r.ok) throw new Error('meta.json → HTTP ' + r.status);
+  M = await r.json();
+  M.ind_id = {};
+  M.inds.forEach(i => { M.ind_id[i.kind + '|' + i.name] = i.id; });
+  M.ind_name = {};
+  M.inds.forEach(i => { M.ind_name[i.id] = i.name; });
+  await initDB(say);
+  return M;
+}
+
+async function api(ep, extra, body){
+  const f = Object.assign(filters(), body||{});
+  const k = ep + '|' + JSON.stringify(f) + '|' + (extra||'');
+  if(S.cache[k]) return S.cache[k];
+  if(!QUERY[ep]) throw new Error(`靜態版不提供 ${ep}`);
+  const j = await QUERY[ep](f);
+  S.cache[k] = j;
+  return j;
+}
+
+// ── 口徑：與 server.py 相同 ────────────────────────
+const MIN_GROUP = 30;
+const LAST_FULL = () => M.max_year;
+
+// 某年年底是否存活
+const aliveAt = y => `((f.設立年 <= ${int(y)} OR (f.設立日 IS NULL AND f.狀態組 = '存續'))`
+                   + ` AND (f.狀態組 = '存續' OR f.消滅年 > ${int(y)}))`;
+
+function whereOf(f, o={}){
+  const c = [`f.登記別 = ${lit(f.kind)}`];
+  if(o.ind !== false && f.industries.length){
+    // 半連接：有登記任一個選定產業就算，且只算一次
+    const ids = f.industries.map(n => M.ind_id[f.kind + '|' + n]).filter(x => x != null);
+    c.push(ids.length ? `f.id IN (SELECT id FROM firm_ind WHERE ind_id IN (${ids.join(',')}))`
+                      : 'FALSE');
+  }
+  if(o.city !== false && f.cities.length)
+    c.push(`f.縣市 IN (${f.cities.map(lit).join(',')})`);
+  if(f.capital_min != null && isFinite(f.capital_min)) c.push(`f.資本額 >= ${Number(f.capital_min)}`);
+  if(f.capital_max != null && isFinite(f.capital_max)) c.push(`f.資本額 <= ${Number(f.capital_max)}`);
+  const st = {operating:'營業中', suspended:'停業中', inactive:'非營業中'}[f.suspend];
+  if(st) c.push(`f.稅籍狀態 = '${st}'`);
+  return c.join(' AND ');
+}
+function yearRange(f){
+  const cl = y => Math.max(M.min_year, Math.min(LAST_FULL(), int(y)));
+  const lo = cl(f.year_from), hi = cl(f.year_to);
+  return lo <= hi ? [lo, hi] : [hi, lo];
+}
+function yearsOf(f){
+  const [lo, hi] = yearRange(f), out = [];
+  for(let y = lo; y <= hi; y++) out.push(y);
+  return out;
+}
+
+// ── Kaplan-Meier（逐行對照 server.py 的 KM 類別）──────
+class KM {
+  constructor(tab){                  // tab: Map(月數 → [事件數, 設限數])
+    this.ts = [...tab.keys()].sort((a,b) => a-b);
+    this.n = 0; tab.forEach(([d,c]) => { this.n += d + c; });
+    this.S = []; this.V = []; this.removed = [];
+    let s = 1, v = 0, at = this.n, rm = 0;
+    for(const t of this.ts){
+      const [d, c] = tab.get(t);
+      if(d && at > 0){
+        s *= 1 - d/at;
+        if(at > d) v += d / (at * (at - d));
+      }
+      rm += d + c; at -= d + c;
+      this.S.push(s); this.V.push(v); this.removed.push(rm);
+    }
+  }
+  idx(m){ let lo = 0, hi = this.ts.length;
+    while(lo < hi){ const mid = (lo + hi) >> 1; if(this.ts[mid] < m) lo = mid + 1; else hi = mid; }
+    return lo; }
+  risk(m){ const i = this.idx(m); return this.n - (i ? this.removed[i-1] : 0); }
+  at(m){
+    if(this.risk(m) < M.min_risk) return [null, null];
+    const i = this.idx(m);
+    if(!i) return [1, 0];
+    const s = this.S[i-1];
+    return [s, s * Math.sqrt(this.V[i-1])];
+  }
+  medianYears(){
+    for(let i = 0; i < this.ts.length; i++) if(this.S[i] <= 0.5) return (this.ts[i] + 1) / 12;
+    return null;
+  }
+  maxYears(){ let y = 0; while(this.risk((y + 1) * 12) >= M.min_risk) y++; return y; }
+  summary(){
+    const out = {n:this.n};
+    [1,3,5,10].forEach(k => { const [s, se] = this.at(12*k); out['s'+k] = s; out['se'+k] = se; });
+    out.median_life = this.medianYears();
+    out.max_follow = this.maxYears();
+    return out;
+  }
+}
+async function kmGroups(groupSql, fromSql, where){
+  const rows = await sql(`SELECT ${groupSql} AS g, f.km_t AS t,
+      count(*) FILTER (WHERE f.km_e) AS d, count(*) FILTER (WHERE NOT f.km_e) AS c
+    FROM ${fromSql} WHERE ${where} AND f.km_ok GROUP BY 1, 2`);
+  const tabs = new Map();
+  rows.forEach(r => {
+    if(!tabs.has(r.g)) tabs.set(r.g, new Map());
+    tabs.get(r.g).set(r.t, [r.d, r.c]);
+  });
+  const out = new Map();
+  tabs.forEach((t, g) => out.set(g, new KM(t)));
+  return out;
+}
+const kmOne = async where => (await kmGroups('1', 'firm f', where)).get(1) || new KM(new Map());
+
+// 產業 / 縣市 共用的分組指標
+async function groupMetrics(groupSql, fromSql, w, having=''){
+  const now = LAST_FULL(), base = now - 5;
+  const rows = await sql(`SELECT ${groupSql} AS g,
+      count(*) FILTER (WHERE ${aliveAt(now)}) AS alive_now,
+      count(*) FILTER (WHERE f.狀態組 = '存續') AS alive,
+      count(*) FILTER (WHERE ${aliveAt(base)}) AS alive_base,
+      count(*) FILTER (WHERE f.狀態組 = '存續' AND f.停業中) AS suspended,
+      count(*) FILTER (WHERE f.狀態組 = '存續' AND f.稅籍狀態 = '營業中') AS tax_active,
+      count(*) FILTER (WHERE f.設立年 > ${base} AND f.設立年 <= ${now}) AS new_5y,
+      count(*) FILTER (WHERE f.消滅年 > ${base} AND f.消滅年 <= ${now}) AS exit_5y,
+      CAST(median(f.資本額) FILTER (WHERE f.狀態組 = '存續' AND f.資本額 > 0) AS DOUBLE) AS cap_med
+    FROM ${fromSql} WHERE ${w} GROUP BY 1 ${having}`);
+  const kms = await kmGroups(groupSql, fromSql, w);
+  rows.forEach(r => {
+    const b = r.alive_base, n = r.alive_now, cur = r.alive;
+    r.cagr = (b && n) ? (Math.pow(n/b, 0.2) - 1) * 100 : null;
+    const k = kms.get(r.g);
+    const [s5, se5] = k ? k.at(60) : [null, null];
+    r.survival_5y = s5; r.survival_5y_se = se5; r.km_n = k ? k.n : 0;
+    r.entry_rate = b ? r.new_5y/b*100 : null;
+    r.exit_rate  = b ? r.exit_5y/b*100 : null;
+    r.suspend_rate   = cur ? r.suspended/cur*100 : null;
+    r.operating      = r.tax_active;
+    r.operating_rate = cur ? r.tax_active/cur*100 : null;
+    r.capital_median = r.cap_med;
+  });
+  return rows;
+}
+
+const CAP_BUCKETS = [
+  ['100萬以下', 0, 1e6], ['100萬–500萬', 1e6, 5e6], ['500萬–1千萬', 5e6, 1e7],
+  ['1千萬–5千萬', 1e7, 5e7], ['5千萬–1億', 5e7, 1e8], ['1億以上', 1e8, null]];
+const BUCKET_SQL = 'CASE ' + CAP_BUCKETS.map(([, lo, hi], i) =>
+  `WHEN f.資本額 >= ${lo}` + (hi ? ` AND f.資本額 < ${hi}` : '') + ` THEN ${i}`).join(' ') + ' END';
+
+const QUERY = {
+
+async overview(f){
+  const w = whereOf(f), years = yearsOf(f), prevY = years[0] - 1;
+  const sel = [`count(*) FILTER (WHERE ${aliveAt(prevY)}) AS a${prevY}`];
+  years.forEach(y => {
+    sel.push(`count(*) FILTER (WHERE ${aliveAt(y)}) AS a${y}`);
+    sel.push(`count(*) FILTER (WHERE f.設立年 = ${y}) AS n${y}`);
+    sel.push(`count(*) FILTER (WHERE f.消滅年 = ${y}) AS x${y}`);
+  });
+  sel.push(`count(*) AS total`,
+    `count(*) FILTER (WHERE f.狀態組 = '存續') AS alive`,
+    `count(*) FILTER (WHERE f.狀態組 = '存續' AND f.停業中) AS suspended`,
+    `count(*) FILTER (WHERE f.狀態組 = '存續' AND f.稅籍狀態 = '營業中') AS tax_active`,
+    `count(*) FILTER (WHERE f.狀態組 = '存續' AND f.稅籍狀態 = '非營業中') AS tax_inactive`,
+    `count(*) FILTER (WHERE f.狀態組 = '存續' AND f.稅籍狀態 = '稅籍查無') AS tax_none`,
+    `CAST(median(f.資本額) FILTER (WHERE f.狀態組 = '存續' AND f.資本額 > 0) AS DOUBLE) AS cap_med`,
+    `CAST(sum(f.資本額) FILTER (WHERE f.狀態組 = '存續') AS DOUBLE) AS cap_sum`);
+  const P = M.partial_year;
+  if(P){
+    const md = M.data_end.slice(5);
+    const c0 = `DATE '${P}-01-01'`, c1 = `DATE '${M.data_end}'`;
+    const p0 = `DATE '${P-1}-01-01'`, p1 = `DATE '${P-1}-${md}'`;
+    sel.push(`count(*) FILTER (WHERE f.設立日 BETWEEN ${c0} AND ${c1}) AS ytd_n`,
+      `count(*) FILTER (WHERE f.消滅日 BETWEEN ${c0} AND ${c1}) AS ytd_x`,
+      `count(*) FILTER (WHERE f.設立日 BETWEEN ${p0} AND ${p1}) AS pre_n`,
+      `count(*) FILTER (WHERE f.消滅日 BETWEEN ${p0} AND ${p1}) AS pre_x`);
+  }
+  const row = await one(`SELECT ${sel.join(', ')} FROM firm f WHERE ${w}`);
+  const yearly = years.map(y => ({
+    year:y, alive:row['a'+y], new:row['n'+y], exit:row['x'+y], net:row['n'+y] - row['x'+y],
+    prev_alive: y - 1 >= M.min_year ? row['a'+(y-1)] : null,
+    exit_partial: y === M.min_year}));
+  const last = yearly[yearly.length-1], pa = last.prev_alive;
+  const k = (await kmOne(w)).summary();
+  return {
+    kpi:{
+      total:row.total, alive:row.alive, suspended:row.suspended,
+      tax_inactive:row.tax_inactive, tax_none:row.tax_none, operating:row.tax_active,
+      new_last:last.new, exit_last:last.exit, net_last:last.net,
+      growth_pct: pa ? (last.alive - pa)/pa*100 : null,
+      survival_5y:k.s5, survival_5y_se:k.se5, km_n:k.n,
+      capital_median:row.cap_med, capital_sum:row.cap_sum, last_year:last.year},
+    yearly,
+    ytd: P ? {year:P, through:M.data_end, new:row.ytd_n, exit:row.ytd_x,
+              new_prev:row.pre_n, exit_prev:row.pre_x} : null,
+  };
+},
+
+async cohort(f){
+  const w = whereOf(f), [lo, hi] = yearRange(f);
+  const endY = +M.data_end.slice(0,4);
+  const hiC = hi < LAST_FULL() ? hi : endY;
+  const cond = `${w} AND f.設立年 BETWEEN ${lo} AND ${hiC}`;
+  const curves = await kmGroups('f.設立年', 'firm f', cond);
+  const cohorts = [...curves.keys()].sort((a,b) => a-b).map(y0 => {
+    const km = curves.get(y0), pts = [];
+    for(let a = 0; a <= endY - y0; a++){
+      const [s, se] = km.at(12*a);
+      if(s == null) break;
+      pts.push({age:a, rate:s, se, at_risk:km.risk(12*a)});
+    }
+    return {year:y0, size:km.n, points:pts};
+  });
+  const summary = (await kmOne(cond)).summary();
+  return {cohorts, summary, data_end:M.data_end, min_risk:M.min_risk};
+},
+
+async compare_years(f){
+  const w = whereOf(f), [y0, y1] = yearRange(f);
+  const a0 = aliveAt(y0), a1 = aliveAt(y1);
+  const r = await one(`SELECT
+      count(*) FILTER (WHERE ${a0}) AS n0,
+      count(*) FILTER (WHERE ${a1}) AS n1,
+      count(*) FILTER (WHERE ${a0} AND ${a1}) AS survived,
+      count(*) FILTER (WHERE ${a0} AND NOT ${a1}) AS died,
+      count(*) FILTER (WHERE NOT ${a0} AND ${a1}) AS born
+    FROM firm f WHERE ${w}`);
+  return Object.assign(r, {year_from:y0, year_to:y1,
+    survival_rate: r.n0 ? r.survived/r.n0 : null});
+},
+
+async flow(f){
+  const w = whereOf(f), years = yearsOf(f), sel = [];
+  [years[0] - 1, ...years].forEach(y => {
+    sel.push(`count(*) FILTER (WHERE ${aliveAt(y)}) AS a${y}`);
+    sel.push(`count(*) FILTER (WHERE f.設立年 = ${y}) AS n${y}`);
+    sel.push(`count(*) FILTER (WHERE f.消滅年 = ${y}) AS x${y}`);
+  });
+  const row = await one(`SELECT ${sel.join(', ')} FROM firm f WHERE ${w}`);
+  const yearly = years.map(y => {
+    const nw = row['n'+y], ex = row['x'+y];
+    const base = y - 1 >= M.min_year ? row['a'+(y-1)] : null;
+    return {year:y, alive:row['a'+y], base, new:nw, exit:ex, net:nw - ex,
+      entry_rate: base ? nw/base*100 : null,
+      exit_rate:  base ? ex/base*100 : null,
+      churn:      base ? (nw+ex)/base*100 : null,
+      exit_partial: y === M.min_year};
+  });
+  const since = `DATE '${LAST_FULL() - 4}-01-01'`, END = `DATE '${M.data_end}'`;
+  const monthly = await sql(`SELECT ym, sum(n) AS new, sum(x) AS exit FROM (
+      SELECT strftime(f.設立日, '%Y-%m') AS ym, count(*) AS n, 0 AS x
+      FROM firm f WHERE ${w} AND f.設立日 >= ${since} AND f.設立日 <= ${END} GROUP BY 1
+      UNION ALL
+      SELECT strftime(f.消滅日, '%Y-%m'), 0, count(*)
+      FROM firm f WHERE ${w} AND f.消滅日 >= ${since} AND f.消滅日 <= ${END} GROUP BY 1
+    ) WHERE ym IS NOT NULL GROUP BY 1 ORDER BY 1`);
+  return {yearly, monthly, data_end:M.data_end};
+},
+
+async matrix(f){
+  const w = whereOf(f, {ind:false});
+  const rows = await groupMetrics('i.ind_id', 'firm_ind i JOIN firm f ON f.id = i.id',
+                                  w, `HAVING count(*) >= ${MIN_GROUP}`);
+  rows.forEach(r => { r.name = M.ind_name[r.g]; delete r.g; });
+  rows.sort((a,b) => b.alive - a.alive);
+  return {items:rows, year_now:LAST_FULL(), year_base:LAST_FULL() - 5, min_group:MIN_GROUP};
+},
+
+async geo(f){
+  const w = whereOf(f, {city:false});
+  const rows = await groupMetrics('f.縣市', 'firm f', `${w} AND f.縣市 IS NOT NULL`);
+  rows.forEach(r => { r.city = r.g; delete r.g; });
+  rows.sort((a,b) => b.alive - a.alive);
+  const tot = rows.reduce((s,r) => s + r.alive, 0) || 1;
+  const pop = M.population || {};
+  rows.forEach(r => {
+    r.share = r.alive/tot*100;
+    r.per_10k = pop[r.city] ? r.alive/pop[r.city]*10000 : null;
+  });
+  const hhi = rows.reduce((s,r) => s + r.share*r.share, 0);
+  const cov = rows.filter(r => r.per_10k != null);
+  const popSum = cov.reduce((s,r) => s + pop[r.city], 0);
+  return {cities:rows, hhi, total:tot,
+    per_10k_national: popSum ? cov.reduce((s,r) => s + r.alive, 0)/popSum*10000 : null,
+    population_source: M.population_source};
+},
+
+async capital(f){
+  const note = f.kind === '公司'
+    ? '公司採實收資本額 (股份有限公司的資本總額是章程授權額度，可能遠高於實際繳足)；有限公司的資本總額即實收。'
+    : '行號的資本額商業登記未提供，此處採用財政部稅籍登記的資本額；查無稅籍者不列入。';
+  const w = whereOf(f);
+  const cnt = {};
+  (await sql(`SELECT ${BUCKET_SQL} AS b, count(*) AS n FROM firm f
+      WHERE ${w} AND f.狀態組 = '存續' AND f.資本額 IS NOT NULL GROUP BY 1`))
+    .forEach(r => { cnt[r.b] = r.n; });
+  const kms = await kmGroups(BUCKET_SQL, 'firm f', `${w} AND f.資本額 IS NOT NULL`);
+  const buckets = CAP_BUCKETS.map(([label, lo, hi], i) => {
+    const k = kms.get(i), [s5, se5] = k ? k.at(60) : [null, null];
+    return {label, min:lo, max:hi, count:cnt[i] || 0, cohort:k ? k.n : 0,
+            survival_5y:s5, survival_5y_se:se5};
+  });
+  const trend = await sql(`SELECT f.設立年 AS year, count(*) AS n,
+      CAST(median(f.資本額) FILTER (WHERE f.資本額 > 0) AS DOUBLE) AS med
+    FROM firm f WHERE ${w} AND f.設立年 BETWEEN ${M.min_year} AND ${LAST_FULL()}
+    GROUP BY 1 ORDER BY 1`);
+  return {buckets, trend, note};
+},
+
+};
+// ==== API:END ====
+
+// ── tooltip ───────────────────────────────────────
+const tip=$('#tip');
+function showTip(e, html){
+  tip.innerHTML=html; tip.classList.add('on');
+  const r=tip.getBoundingClientRect();
+  let x=e.clientX+14, y=e.clientY-10;
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-14;
+  if(y+r.height>innerHeight-8) y=innerHeight-r.height-8;
+  tip.style.left=Math.max(8,x)+'px'; tip.style.top=Math.max(8,y)+'px';
+}
+const hideTip=()=>tip.classList.remove('on');
+const tipRow=(c,l,v)=>`<div class="tr"><span>${c?`<i style="background:${c}"></i>`:''}${l}</span><b>${v}</b></div>`;
+
+// ── SVG 小工具 ────────────────────────────────────
+const esc = s => String(s??'').replace(/[<>&"]/g, m=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[m]));
+function svgEl(w,h){ return `<svg viewBox="0 0 ${w} ${h}" role="img">`; }
+function niceMax(v){
+  if(v<=0) return 10;
+  const p=Math.pow(10,Math.floor(Math.log10(v))), r=v/p;
+  return (r<=1?1:r<=2?2:r<=2.5?2.5:r<=5?5:10)*p;
+}
+function yTicks(max,n=4){
+  const out=[]; for(let i=0;i<=n;i++) out.push(max*i/n); return out;
+}
+
+/* 折線圖（單一量值，含 crosshair）*/
+function lineChart(data, opts={}){
+  const W=opts.w||860, H=opts.h||250, m={t:14,r:16,b:28,l:56};
+  const iw=W-m.l-m.r, ih=H-m.t-m.b;
+  if(!data.length) return '<div class="loading">沒有資料</div>';
+  const max=niceMax(Math.max(...data.map(d=>d.v))), min=0;
+  const X=i=> m.l + (data.length<2?iw/2:i*iw/(data.length-1));
+  const Y=v=> m.t + ih - (v-min)/(max-min||1)*ih;
+  let s=svgEl(W,H);
+  yTicks(max).forEach(t=>{
+    s+=`<line class="gridline" x1="${m.l}" y1="${Y(t)}" x2="${W-m.r}" y2="${Y(t)}"/>`;
+    s+=`<text class="axis-t" x="${m.l-8}" y="${Y(t)+4}" text-anchor="end">${fmt(t)}</text>`;});
+  const pts=data.map((d,i)=>`${X(i)},${Y(d.v)}`).join(' ');
+  s+=`<polyline fill="none" stroke="${opts.color||cssv('--pos')}" stroke-width="2"
+       stroke-linejoin="round" stroke-linecap="round" points="${pts}"/>`;
+  data.forEach((d,i)=>{
+    const step=Math.ceil(data.length/12);
+    if(i%step===0||i===data.length-1)
+      s+=`<text class="axis-t" x="${X(i)}" y="${H-8}" text-anchor="middle">${esc(d.k)}</text>`;
+    s+=`<circle cx="${X(i)}" cy="${Y(d.v)}" r="3.5" fill="${opts.color||cssv('--pos')}"
+         stroke="var(--surface-2)" stroke-width="2"/>`;
+    s+=`<rect class="hit" x="${X(i)-iw/data.length/2}" y="${m.t}"
+         width="${iw/data.length}" height="${ih}"
+         data-tip="${esc(JSON.stringify({t:d.k,rows:[[opts.color||cssv('--pos'),opts.label||'數值',fmt(d.v)]]}))}"/>`;
+  });
+  return s+'</svg>';
+}
+
+/* 雙向柱狀：正向往上、負向往下（新設 vs 退場）*/
+function divergingBars(data, opts={}){
+  const W=opts.w||860, H=opts.h||280, m={t:18,r:16,b:30,l:56};
+  const iw=W-m.l-m.r, ih=H-m.t-m.b;
+  if(!data.length) return '<div class="loading">沒有資料</div>';
+  const mx=niceMax(Math.max(...data.map(d=>Math.max(d.a,d.b))));
+  const mid=m.t+ih/2, half=ih/2;
+  const bw=Math.max(4, Math.min(30, iw/data.length*0.62));
+  const X=i=> m.l + iw*(i+0.5)/data.length;
+  const cA=cssv('--pos'), cB=cssv('--neg');
+  let s=svgEl(W,H);
+  [0.5,1].forEach(f=>{
+    [mid-half*f, mid+half*f].forEach(y=>{
+      s+=`<line class="gridline" x1="${m.l}" y1="${y}" x2="${W-m.r}" y2="${y}"/>`;});
+    s+=`<text class="axis-t" x="${m.l-8}" y="${mid-half*f+4}" text-anchor="end">${fmt(mx*f)}</text>`;
+    s+=`<text class="axis-t" x="${m.l-8}" y="${mid+half*f+4}" text-anchor="end">${fmt(mx*f)}</text>`;
+  });
+  data.forEach((d,i)=>{
+    const ha=d.a/mx*half, hb=d.b/mx*half;
+    // 2px 表面間隙：正負兩根不相接
+    s+=`<rect x="${X(i)-bw/2}" y="${mid-1-ha}" width="${bw}" height="${Math.max(0,ha)}"
+         rx="3" fill="${cA}"/>`;
+    s+=`<rect x="${X(i)-bw/2}" y="${mid+1}" width="${bw}" height="${Math.max(0,hb)}"
+         rx="3" fill="${cB}"/>`;
+    s+=`<text class="axis-t" x="${X(i)}" y="${H-9}" text-anchor="middle">${esc(d.k)}</text>`;
+    s+=`<rect class="hit" x="${X(i)-iw/data.length/2}" y="${m.t}"
+         width="${iw/data.length}" height="${ih}"
+         data-tip="${esc(JSON.stringify({t:d.k,rows:[
+           [cA,opts.la||'新設',fmt(d.a)],[cB,opts.lb||'退場',fmt(d.b)],
+           ['', '淨增', sign(d.a-d.b)]]}))}"/>`;
+  });
+  s+=`<line class="axis" x1="${m.l}" y1="${mid}" x2="${W-m.r}" y2="${mid}"/>`;
+  return s+'</svg>';
+}
+
+/* 橫條圖 */
+function hBars(data, opts={}){
+  const rowH=opts.rowH||24, W=opts.w||860, m={t:6,r:60,b:6,l:opts.l||104};
+  const H=m.t+m.b+data.length*rowH;
+  if(!data.length) return '<div class="loading">沒有資料</div>';
+  const mx=Math.max(...data.map(d=>d.v))||1;
+  const iw=W-m.l-m.r;
+  let s=svgEl(W,H);
+  data.forEach((d,i)=>{
+    const y=m.t+i*rowH, w=Math.max(1,d.v/mx*iw);
+    s+=`<text class="axis-l" x="${m.l-9}" y="${y+rowH/2+4}" text-anchor="end">${esc(d.k)}</text>`;
+    s+=`<rect x="${m.l}" y="${y+3}" width="${w}" height="${rowH-8}" rx="3"
+         fill="${d.c||opts.color||cssv('--pos')}"/>`;
+    s+=`<text class="dlabel" x="${m.l+w+8}" y="${y+rowH/2+4}">${opts.fmt?opts.fmt(d):fmt(d.v)}</text>`;
+    if(d.tip) s+=`<rect class="hit" x="0" y="${y}" width="${W}" height="${rowH}"
+         data-tip="${esc(JSON.stringify(d.tip))}"/>`;
+  });
+  return s+'</svg>';
+}
+
+/* 多序列折線（世代存活曲線，用 sequential ramp）*/
+function multiLine(series, opts={}){
+  const W=opts.w||860, H=opts.h||300, m={t:16,r:64,b:32,l:52};
+  const iw=W-m.l-m.r, ih=H-m.t-m.b;
+  if(!series.length) return '<div class="loading">沒有資料</div>';
+  const maxX=Math.max(...series.map(s=>s.points.length-1))||1;
+  const X=a=> m.l + a/maxX*iw;
+  const Y=r=> m.t + ih - r*ih;
+  let s=svgEl(W,H);
+  [0,.25,.5,.75,1].forEach(t=>{
+    s+=`<line class="gridline" x1="${m.l}" y1="${Y(t)}" x2="${W-m.r}" y2="${Y(t)}"/>`;
+    s+=`<text class="axis-t" x="${m.l-8}" y="${Y(t)+4}" text-anchor="end">${(t*100).toFixed(0)}%</text>`;});
+  for(let a=0;a<=maxX;a++)
+    s+=`<text class="axis-t" x="${X(a)}" y="${H-10}" text-anchor="middle">${a}</text>`;
+  series.forEach((se,i)=>{
+    const c=cssv(SEQ[Math.min(SEQ.length-1, Math.round(i/(Math.max(1,series.length-1))*(SEQ.length-1)))]);
+    const pts=se.points.map(p=>`${X(p.age)},${Y(p.rate)}`).join(' ');
+    s+=`<polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"
+         stroke-linecap="round" points="${pts}"/>`;
+    const last=se.points[se.points.length-1];
+    s+=`<circle cx="${X(last.age)}" cy="${Y(last.rate)}" r="3.5" fill="${c}"
+         stroke="var(--surface-2)" stroke-width="2"/>`;
+    s+=`<text class="axis-t" x="${X(last.age)+7}" y="${Y(last.rate)+4}"
+         fill="${c}" style="font-weight:600">${se.year}</text>`;
+    se.points.forEach(p=>{
+      s+=`<circle cx="${X(p.age)}" cy="${Y(p.rate)}" r="8" fill="transparent"
+           data-tip="${esc(JSON.stringify({t:se.year+' 年世代 · 滿 '+p.age+' 年',
+             rows:[[c,'存活率',pct(p.rate,1)],['','仍在觀察',fmt(p.at_risk)+' 家'],['','世代家數',fmt(se.size)]]}))}"/>`;
+    });
+  });
+  return s+'</svg>';
+}
+
+/* 散佈圖（產業比較矩陣）*/
+function scatter(pts, opts={}){
+  const W=opts.w||860, H=opts.h||460, m={t:20,r:24,b:44,l:60};
+  const iw=W-m.l-m.r, ih=H-m.t-m.b;
+  if(!pts.length) return '<div class="loading">沒有資料</div>';
+  const xs=pts.map(p=>p.x), ys=pts.map(p=>p.y);
+  const x0=Math.min(...xs), x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys);
+  const px=(x1-x0)*0.08||1, py=(y1-y0)*0.08||1;
+  const X=v=> m.l + (v-(x0-px))/((x1+px)-(x0-px))*iw;
+  const Y=v=> m.t + ih - (v-(y0-py))/((y1+py)-(y0-py))*ih;
+  const rMax=Math.max(...pts.map(p=>p.r))||1;
+  const R=v=> 4 + Math.sqrt(v/rMax)*20;
+  const mx=opts.mx ?? (x0+x1)/2, my=opts.my ?? (y0+y1)/2;
+  let s=svgEl(W,H);
+  for(let i=0;i<=4;i++){
+    const yv=(y0-py)+((y1+py)-(y0-py))*i/4;
+    s+=`<line class="gridline" x1="${m.l}" y1="${Y(yv)}" x2="${W-m.r}" y2="${Y(yv)}"/>`;
+    s+=`<text class="axis-t" x="${m.l-8}" y="${Y(yv)+4}" text-anchor="end">${opts.fy?opts.fy(yv):yv.toFixed(0)}</text>`;
+    const xv=(x0-px)+((x1+px)-(x0-px))*i/4;
+    s+=`<text class="axis-t" x="${X(xv)}" y="${H-24}" text-anchor="middle">${opts.fx?opts.fx(xv):xv.toFixed(0)}</text>`;
+  }
+  s+=`<line class="axis" x1="${X(mx)}" y1="${m.t}" x2="${X(mx)}" y2="${m.t+ih}"
+       stroke-dasharray="3 3"/>`;
+  s+=`<line class="axis" x1="${m.l}" y1="${Y(my)}" x2="${W-m.r}" y2="${Y(my)}"
+       stroke-dasharray="3 3"/>`;
+  (opts.quads||[]).forEach(qd=>{
+    s+=`<text class="quad-lbl" x="${qd.x==='l'?m.l+8:W-m.r-8}"
+         y="${qd.y==='t'?m.t+14:m.t+ih-6}"
+         text-anchor="${qd.x==='l'?'start':'end'}">${esc(qd.t)}</text>`;});
+  const c=cssv('--pos');
+  pts.slice().sort((a,b)=>b.r-a.r).forEach(p=>{
+    s+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${R(p.r)}" fill="${c}"
+         fill-opacity=".38" stroke="${c}" stroke-width="1.5"
+         data-tip="${esc(JSON.stringify(p.tip))}"/>`;});
+  pts.slice().sort((a,b)=>b.r-a.r).slice(0,opts.labels??8).forEach(p=>{
+    s+=`<text class="axis-t" x="${X(p.x)}" y="${Y(p.y)-R(p.r)-5}" text-anchor="middle"
+         style="font-weight:600;fill:var(--ink-1)">${esc(p.k)}</text>`;});
+  s+=`<text class="axis-l" x="${m.l+iw/2}" y="${H-4}" text-anchor="middle">${esc(opts.xlab||'')}</text>`;
+  s+=`<text class="axis-l" x="${-(m.t+ih/2)}" y="14" transform="rotate(-90)"
+       text-anchor="middle">${esc(opts.ylab||'')}</text>`;
+  return s+'</svg>';
+}
+
+/* 直條圖 */
+function vBars(data, opts={}){
+  const W=opts.w||860, H=opts.h||250, m={t:22,r:16,b:opts.b||42,l:56};
+  const iw=W-m.l-m.r, ih=H-m.t-m.b;
+  if(!data.length) return '<div class="loading">沒有資料</div>';
+  const mx=niceMax(Math.max(...data.map(d=>d.v)));
+  const bw=Math.max(6, Math.min(52, iw/data.length*0.62));
+  const X=i=> m.l+iw*(i+0.5)/data.length;
+  const Y=v=> m.t+ih-v/mx*ih;
+  let s=svgEl(W,H);
+  yTicks(mx).forEach(t=>{
+    s+=`<line class="gridline" x1="${m.l}" y1="${Y(t)}" x2="${W-m.r}" y2="${Y(t)}"/>`;
+    s+=`<text class="axis-t" x="${m.l-8}" y="${Y(t)+4}" text-anchor="end">${fmt(t)}</text>`;});
+  data.forEach((d,i)=>{
+    s+=`<rect x="${X(i)-bw/2}" y="${Y(d.v)}" width="${bw}" height="${m.t+ih-Y(d.v)}"
+         rx="3" fill="${d.c||opts.color||cssv('--pos')}"/>`;
+    const ly=H-(opts.b?26:10);
+    s+= opts.rotate
+      ? `<text class="axis-t" x="${X(i)}" y="${ly}" text-anchor="end"
+           transform="rotate(-32 ${X(i)} ${ly})">${esc(d.k)}</text>`
+      : `<text class="axis-t" x="${X(i)}" y="${ly}" text-anchor="middle">${esc(d.k)}</text>`;
+    if(d.tip) s+=`<rect class="hit" x="${X(i)-iw/data.length/2}" y="${m.t}"
+         width="${iw/data.length}" height="${ih}"
+         data-tip="${esc(JSON.stringify(d.tip))}"/>`;
+  });
+  return s+'</svg>';
+}
+
+// ── 分頁定義 ──────────────────────────────────────
+// per：左側「觀察期間」在這一頁代表什麼。各頁用法不同，要講清楚
+const PAGES=[
+  {id:'p1', t:'產業總覽',     d:'現況規模、動能與資本輪廓。',
+   per:'觀察期間 = 年度趨勢的顯示區間（完整年度）'},
+  {id:'p2', t:'世代存活分析', d:'每個設立年份視為一個世代，以 Kaplan-Meier 估計它逐年的存活率。',
+   per:'觀察期間 = 起訖兩個時點的比較，以及納入的世代（設立年）'},
+  {id:'p3', t:'進退場動態',   d:'新陳代謝速度：進入率與退出率分開看，判斷是在擴張還是在收縮。',
+   per:'觀察期間 = 年度序列的顯示區間（完整年度）'},
+  {id:'p4', t:'產業比較矩陣', d:'把各產業放在「存量成長 × 五年存活」兩軸上比較。',
+   per:'觀察期間不適用：固定比較最近五個完整年度'},
+  {id:'p5', t:'地理分布',     d:'區域規模、成長與存活率差異，以及地理集中度。',
+   per:'觀察期間不適用：固定比較最近五個完整年度'},
+  {id:'p6', t:'資本結構',     d:'資本規模與存活率的關係，以及新設公司資本額的變化。',
+   per:'觀察期間不適用：存活率涵蓋 2013 年後設立的全部公司'},
+  {id:'p7', t:'公司明細',     d:'逐筆檢視符合條件的登記資料，可排序與匯出。',
+   per:'觀察期間 = 設立年份區間（選到最早／最晚一年視為不設限）'},
+].filter(p=>!(STATIC && p.id==='p7'));   // 靜態版不公開個別公司明細
+
+// 每一頁底下都附的資料限制說明
+function limitsHTML(){
+  const m=S.meta, ux=m.unknown_exit||{}, mi=(m.multi_industry||[]).find(x=>x.kind===S.kind);
+  return `<details class="limits"><summary>資料口徑與限制</summary><ul>
+    <li>資料截至 <b>${m.data_end}</b>（設立與解散清冊兩者較早的更新日）。
+      ${m.partial_year?`${m.partial_year} 年不是完整年度，年度比較只到 ${m.max_year} 年；
+      ${m.partial_year} 年只以「年初至今 vs 去年同期」呈現。`:''}</li>
+    <li>計數單位是<b>家</b>。一家${S.kind==='公司'?'公司':'行號'}平均登記
+      ${mi?mi.avg_ind.toFixed(1):'–'} 個產業；選多個產業時同一家只算一次。
+      「產業比較矩陣」是例外：每家會出現在它登記的每個產業，各產業加總會大於總數。</li>
+    <li>登記清冊自 2013-02 起：2013 年的退場數缺 1 月；2013 年以前設立、且在那之前
+      就已消滅的家數不在分析範圍。</li>
+    <li>2013 年後設立、已消滅但查不到消滅日的有 <b>${fmt(ux[S.kind]||0)}</b> 家，
+      無法放進任何年底存量或存活分析。</li>
+    <li>公司名單來自「依營業項目分」的檔案，只涵蓋已下載的 ${S.meta.industries.filter(i=>i.kind===S.kind).length} 個產業；
+      營業項目都不在這些產業內的${unitName()}不在資料中（例如部分大型半導體公司）。</li>
+    <li>解散登記常晚於實際歇業，最近一年的退場數可能偏低，日後資料更新時會往上修。</li>
+    <li>存活率採 Kaplan-Meier：以實際日期計算存續月數，仍存續者在資料截止日視為設限；
+      風險集少於 ${m.min_risk} 家的年數不提供估計。</li>
+    <li>資本額為目前（或消滅時）的登記值，不是設立時的資本額。存活下來的公司可能
+      增資過，因此資本與存活的正相關會被高估。</li>
+    <li>家數不等於營收或市場規模；本儀表板只描述登記與稅籍狀態，不構成投資建議。</li>
+    <li>資料來源：經濟部商業發展署（原商業司）公司及商業登記開放資料、財政部稅籍登記資料。</li>
+  </ul></details>`;
+}
+
+// ── 啟動 ─────────────────────────────────────────
+async function boot(){
+  S.meta=await loadMeta(m=>{ $('#sub').textContent=m; });
+  S.yFrom=S.meta.min_year; S.yTo=S.meta.max_year;
+  $('#sub').textContent=`完整年度 ${S.meta.min_year}–${S.meta.max_year}｜資料截至 ${S.meta.data_end}｜經濟部商業發展署・財政部稅籍`;
+  if(S.meta.built_at) $('#footnote').textContent=`資料建置日期 ${S.meta.built_at}。`
+    + (STATIC?'本頁為靜態版，在瀏覽器內計算，不提供個別公司明細。':'');
+
+  $('#nav').innerHTML=PAGES.map((p,i)=>
+    `<button data-p="${p.id}" aria-selected="${i===0}"><span class="n">${i+1}</span>${p.t}</button>`).join('');
+  $('#main').innerHTML=PAGES.map(p=>
+    `<section class="page${p.id==='p1'?' on':''}" id="${p.id}">
+       <div class="phead"><h2>${p.t}</h2><p>${p.d}</p>
+         <div class="period">${p.per}</div></div>
+       <div class="body"><div class="loading">載入中…</div></div>
+     </section>`).join('');
+  $('#nav').onclick=e=>{const b=e.target.closest('button'); if(b) go(b.dataset.p);};
+
+  const ys=[]; for(let y=S.meta.min_year;y<=S.meta.max_year;y++) ys.push(y);
+  $('#yFrom').innerHTML=ys.map(y=>`<option value="${y}">${y}</option>`).join('');
+  $('#yTo').innerHTML=ys.map(y=>`<option value="${y}">${y}</option>`).join('');
+  $('#yFrom').value=S.meta.min_year; $('#yTo').value=S.meta.max_year;
+
+  buildPickers();
+  bindUI();
+  // 網址帶 #p3 之類的錨點可以直接開到該頁，方便分享特定頁面
+  const h=location.hash.slice(1);
+  PAGES.some(p=>p.id===h) ? go(h) : render();
+}
+
+function buildPickers(){
+  const inds=S.meta.industries.filter(i=>i.kind===S.kind);
+  const q=($('#indSearch').value||'').trim();
+  const shown=q?inds.filter(i=>i.name.includes(q)):inds;
+  $('#indList').innerHTML=shown.slice(0,400).map(i=>
+    `<label><input type="checkbox" value="${esc(i.name)}"
+       ${S.industries.has(i.name)?'checked':''}>
+     <span>${esc(i.name)}</span><span class="cnt">${fmt(i.alive)}</span></label>`).join('')
+    || '<div class="hint" style="padding:8px">沒有符合的產業</div>';
+  const cs=S.meta.cities.filter(c=>c.kind===S.kind);
+  $('#cityList').innerHTML=cs.map(c=>
+    `<label><input type="checkbox" value="${esc(c.name)}"
+       ${S.cities.has(c.name)?'checked':''}>
+     <span>${esc(c.name)}</span><span class="cnt">${fmt(c.n)}</span></label>`).join('');
+  drawChips();
+}
+function drawChips(){
+  $('#indChips').innerHTML=[...S.industries].map(n=>
+    `<span class="chip">${esc(n)}<button data-x="${esc(n)}">×</button></span>`).join('');
+}
+
+function bindUI(){
+  $('#kind').onclick=e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    S.kind=b.dataset.v;
+    $$('#kind button').forEach(x=>x.setAttribute('aria-pressed', x===b));
+    S.industries.clear(); S.cities.clear(); S.cache={};
+    $('#kindHint').textContent = S.kind==='公司'
+      ? '公司登記：實收資本額與解散日期皆有登記'
+      : '行號（獨資／合夥）：商業登記沒有資本額，改用財政部稅籍資本額，查無稅籍者不列入';
+    $('#capLabel').textContent = S.kind==='公司' ? '實收資本額（元）' : '稅籍資本額（元）';
+    buildPickers(); render();
+  };
+  $('#susp').onclick=e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    S.suspend=b.dataset.v;
+    $$('#susp button').forEach(x=>x.setAttribute('aria-pressed', x===b));
+    S.cache={}; S.dPage=1; render();
+  };
+  $('#indSearch').oninput=buildPickers;
+  $('#indList').onchange=e=>{
+    const v=e.target.value;
+    e.target.checked?S.industries.add(v):S.industries.delete(v); drawChips();};
+  $('#indChips').onclick=e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    S.industries.delete(b.dataset.x); buildPickers();};
+  $('#cityList').onchange=e=>{
+    const v=e.target.value;
+    e.target.checked?S.cities.add(v):S.cities.delete(v);};
+  $('#apply').onclick=()=>{
+    S.yFrom=+$('#yFrom').value; S.yTo=+$('#yTo').value;
+    S.capMin=$('#capMin').value?+$('#capMin').value:null;
+    S.capMax=$('#capMax').value?+$('#capMax').value:null;
+    if(S.yFrom>S.yTo){[S.yFrom,S.yTo]=[S.yTo,S.yFrom];
+      $('#yFrom').value=S.yFrom; $('#yTo').value=S.yTo;}
+    S.cache={}; S.dPage=1; render();
+  };
+  $('#reset').onclick=()=>{
+    S.industries.clear(); S.cities.clear();
+    S.yFrom=S.meta.min_year; S.yTo=S.meta.max_year; S.capMin=S.capMax=null;
+    $('#yFrom').value=S.yFrom; $('#yTo').value=S.yTo;
+    $('#capMin').value=''; $('#capMax').value=''; $('#indSearch').value='';
+    S.cache={}; S.dPage=1; buildPickers(); render();
+  };
+  $('#theme').onclick=()=>{
+    const dark=document.documentElement.getAttribute('data-theme')==='dark';
+    document.documentElement.setAttribute('data-theme', dark?'light':'dark');
+    $('#theme').textContent = dark?'◐ 深色':'◑ 淺色';
+    S.cache={}; render();
+  };
+  document.body.addEventListener('mousemove',e=>{
+    const t=e.target.closest('[data-tip]');
+    if(!t) return hideTip();
+    const d=JSON.parse(t.getAttribute('data-tip'));
+    showTip(e, `<div class="th">${esc(d.t)}</div>`+
+      d.rows.map(r=>tipRow(r[0],esc(r[1]),esc(r[2]))).join(''));
+  });
+  document.body.addEventListener('mouseleave',hideTip);
+}
+
+function go(id){
+  S.page=id;
+  if(location.hash.slice(1)!==id) history.replaceState(null,'','#'+id);
+  $$('#nav button').forEach(b=>b.setAttribute('aria-selected', b.dataset.p===id));
+  $$('.page').forEach(p=>p.classList.toggle('on', p.id===id));
+  render();
+}
+const scope = () => {
+  const i=S.industries.size, c=S.cities.size;
+  return (i?[...S.industries].slice(0,2).join('、')+(i>2?` 等 ${i} 類`:''):'全部產業')
+       + (c?`｜${[...S.cities].slice(0,2).join('、')}${c>2?` 等 ${c} 縣市`:''}`:'');
+};
+
+async function render(){
+  const el=$(`#${S.page} .body`);
+  el.innerHTML='<div class="loading">計算中…</div>';
+  try{ await ({p1:P1,p2:P2,p3:P3,p4:P4,p5:P5,p6:P6,p7:P7})[S.page](el);
+       // 用「目前」稅籍狀態篩選等於只留下還活著的，歷史指標會嚴重失真
+       if(S.suspend && S.page!=='p7') el.insertAdjacentHTML('afterbegin',
+         `<div class="err" style="margin-bottom:14px">已依<b>目前</b>稅籍狀態篩選：
+          存活率、退場、年度存量等歷史指標只涵蓋現在仍符合條件的${unitName()}，
+          會嚴重高估存活、低估退場（存活者偏誤）。這個篩選適合看現況分布，不適合看歷史動態。</div>`);
+       el.insertAdjacentHTML('beforeend', limitsHTML()); }
+  catch(err){ el.innerHTML=`<div class="err">載入失敗：${esc(err.message)}</div>`;
+    console.error(err); }
+}
+
+// ── 共用 ──────────────────────────────────────────
+const kpiBox=(t,v,sub,cls)=>`<div class="kpi"><div class="k">${t}</div>
+  <div class="v">${v}</div><div class="d ${cls||''}">${sub||''}</div></div>`;
+const pctvs = n => (n==null||isNaN(n)) ? '–' : (n>0?'+':'')+n.toFixed(1)+'%';
+const yoy = (a,b) => b ? (a-b)/b*100 : null;
+// KM 的 95% 信賴區間（Greenwood 標準誤）
+const ci95 = (s,se) => (s==null||se==null) ? '' :
+  `95% CI ${(Math.max(0,s-1.96*se)*100).toFixed(1)}–${(Math.min(1,s+1.96*se)*100).toFixed(1)}%`;
+const median = a => { const b=a.filter(v=>v!=null).sort((x,y)=>x-y), n=b.length;
+  return n ? (n%2 ? b[(n-1)/2] : (b[n/2-1]+b[n/2])/2) : null; };
+const unitName = () => S.kind==='公司' ? '公司' : '行號';
+const capName  = () => S.kind==='公司' ? '實收資本額' : '稅籍資本額';
+
+// ── P1 產業總覽 ───────────────────────────────────
+async function P1(el){
+  const d=await api('overview');
+  const k=d.kpi, ys=d.yearly, yt=d.ytd;
+  const gr=k.growth_pct, u=unitName();
+  const ytm = yt ? `${yt.year} 年 1–${+yt.through.slice(5,7)} 月` : '';
+  el.innerHTML=`
+  <div class="kpis">
+    ${kpiBox('目前登記存續', fmt(k.alive), `累計登記 ${fmt(k.total)} 家`)}
+    ${kpiBox('稅籍營業中', fmt(k.operating),
+        k.alive?`佔登記存續 ${pctv(k.operating/k.alive*100)}`:'')}
+    ${kpiBox('停業／非營業', fmt(k.suspended+k.tax_inactive),
+        `停業 ${fmt(k.suspended)}・非營業 ${fmt(k.tax_inactive)}`)}
+    ${kpiBox(`${k.last_year} 年新設`, fmt(k.new_last), `退場 ${fmt(k.exit_last)} 家`)}
+    ${kpiBox(`${k.last_year} 年淨增`, sign(k.net_last),
+        gr==null?'':`年底存量年增 ${pctv(gr)}`, (k.net_last>=0?'up':'dn'))}
+    ${yt?kpiBox(`${ytm}新設`, fmt(yt.new),
+        `去年同期 ${fmt(yt.new_prev)}（${pctvs(yoy(yt.new,yt.new_prev))}）`,
+        yt.new>=yt.new_prev?'up':'dn'):''}
+    ${yt?kpiBox(`${ytm}退場`, fmt(yt.exit),
+        `去年同期 ${fmt(yt.exit_prev)}（${pctvs(yoy(yt.exit,yt.exit_prev))}）`):''}
+    ${kpiBox('五年存活率', pct(k.survival_5y,1),
+        k.survival_5y!=null?ci95(k.survival_5y,k.survival_5y_se):'觀察樣本不足')}
+    ${kpiBox(`${capName()}中位數`, money(k.capital_median), `存續${u}`)}
+    ${kpiBox(`${capName()}合計`, money(k.capital_sum), `存續${u}合計，受少數大型${u}主導`)}
+  </div>
+
+  <div class="card">
+    <h3>存量趨勢</h3><p class="cap">${esc(scope())}｜每年年底仍存續的家數（完整年度）</p>
+    <div class="scroll-x">${lineChart(ys.map(y=>({k:y.year,v:y.alive})),{label:'存續家數'})}</div>
+  </div>
+
+  <div class="card">
+    <h3>每年進場與退場</h3>
+    <p class="cap">上方為當年新設立、下方為當年消滅（解散／撤銷／廢止）</p>
+    <div class="legend">
+      <span><i style="background:var(--pos)"></i>新設</span>
+      <span><i style="background:var(--neg)"></i>退場</span></div>
+    <div class="scroll-x">${divergingBars(
+        ys.map(y=>({k:y.year,a:y.new,b:y.exit})),{la:'新設',lb:'退場'})}</div>
+    ${ys.some(y=>y.exit_partial)?`<div class="note">* ${S.meta.min_year} 年的退場只含 2–12 月（清冊自 2013-02 起）。
+      最近一年的退場可能因解散登記延遲而偏低。</div>`:''}
+    ${insightP1(ys,k,yt,ytm)}
+  </div>
+
+  <div class="card">
+    <h3>年度明細</h3>
+    <div class="tw"><table><thead><tr>
+      <th>年度</th><th>年底存續</th><th>新設</th><th>退場</th><th>淨增</th><th>存量年增率</th>
+    </tr></thead><tbody>${ys.slice().reverse().map(y=>{
+      const rate=y.prev_alive?((y.alive-y.prev_alive)/y.prev_alive*100):null;
+      return `<tr><td class="t num">${y.year}</td><td class="num">${fmt(y.alive)}</td>
+        <td class="num" style="color:var(--pos)">${fmt(y.new)}</td>
+        <td class="num" style="color:var(--neg)">${fmt(y.exit)}${y.exit_partial?'*':''}</td>
+        <td class="num">${sign(y.net)}</td><td class="num">${pctv(rate)}</td></tr>`;
+    }).join('')}</tbody></table></div>
+  </div>`;
+}
+function insightP1(ys,k,yt,ytm){
+  if(ys.length<2) return '';
+  const f=ys[0], l=ys[ys.length-1];
+  const yrs=l.year-f.year;
+  const cagr=(f.alive>0&&yrs>0)?((Math.pow(l.alive/f.alive,1/yrs)-1)*100):null;
+  const totNew=ys.reduce((s,y)=>s+y.new,0), totEx=ys.reduce((s,y)=>s+y.exit,0);
+  const trend = l.net>0?'仍為淨增加':l.net<0?'為淨減少':'持平';
+  const ytdTxt = yt ? `${ytm}新設 <b>${fmt(yt.new)}</b> 家，較去年同期
+    ${pctvs(yoy(yt.new,yt.new_prev))}；退場 <b>${fmt(yt.exit)}</b> 家，較去年同期
+    ${pctvs(yoy(yt.exit,yt.exit_prev))}。` : '';
+  return `<div class="insight">
+    ${f.year}–${l.year} 年間，年底存續家數自 <b>${fmt(f.alive)}</b> 家變為
+    <b>${fmt(l.alive)}</b> 家${cagr!=null?`，年複合成長率 <b>${pctv(cagr)}</b>`:''}。
+    期間共新設 <b>${fmt(totNew)}</b> 家、退場 <b>${fmt(totEx)}</b> 家，
+    新設與退場的比為 <b>${(totNew/(totEx||1)).toFixed(1)} : 1</b>。
+    ${l.year} 年${trend}（淨 ${sign(l.net)} 家）。${ytdTxt}
+    ${k.survival_5y!=null?`2013 年後設立者的五年存活率為 <b>${pct(k.survival_5y,1)}</b>。`:''}</div>`;
+}
+
+// ── P2 世代存活分析 ───────────────────────────────
+async function P2(el){
+  const [d,c]=await Promise.all([api('cohort'), api('compare_years')]);
+  const s=d.summary;
+  const series=d.cohorts.filter(x=>x.size>=d.min_risk && x.points.length>=2);
+  const ml = s.median_life!=null ? s.median_life.toFixed(1)+' 年'
+           : (s.max_follow ? `> ${s.max_follow} 年` : '–');
+  const sk=(n)=>kpiBox(`${n} 年存活率`, pct(s['s'+n],1),
+      s['s'+n]!=null ? ci95(s['s'+n],s['se'+n]) : '觀察期不足');
+  el.innerHTML=`
+  <div class="kpis">
+    ${sk(1)}${sk(3)}${sk(5)}${sk(10)}
+    ${kpiBox('中位存續年數', ml, s.median_life!=null
+        ? '存活率降到 50% 所需年數（KM）'
+        : '觀察期內存活率尚未降到 50%')}
+  </div>
+  <p class="note" style="margin:-4px 0 14px">以上為 ${fmt(s.n)} 家 2013 年後設立者的 Kaplan-Meier 估計；
+    仍存續的${unitName()}在 ${d.data_end} 視為設限，不當成已存活滿期，也不當成死亡。</p>
+
+  <div class="card">
+    <h3>${c.year_from} 年底 → ${c.year_to} 年底 的組成變化</h3>
+    <p class="cap">${esc(scope())}｜用左側「觀察期間」調整起訖年</p>
+    <div class="kpis" style="margin:0">
+      ${kpiBox(`${c.year_from} 年底家數`, fmt(c.n0),'起點')}
+      ${kpiBox('撐到期末', fmt(c.survived), `佔起點 ${pct(c.survival_rate,1)}`)}
+      ${kpiBox('期間退場', fmt(c.died), `佔起點 ${pct(c.n0?c.died/c.n0:null,1)}`)}
+      ${kpiBox('期間新設且仍存續', fmt(c.born),'期末的新血')}
+      ${kpiBox(`${c.year_to} 年底家數`, fmt(c.n1), `淨變化 ${sign(c.n1-c.n0)}`)}
+    </div>
+    <div class="insight">
+      ${c.year_from} 年底有 <b>${fmt(c.n0)}</b> 家存續，到 ${c.year_to} 年底
+      仍有 <b>${fmt(c.survived)}</b> 家（<b>${pct(c.survival_rate,1)}</b>），
+      期間有 <b>${fmt(c.died)}</b> 家退場。同期新設並存續到期末的有
+      <b>${fmt(c.born)}</b> 家，期末總數 <b>${fmt(c.n1)}</b> 家（淨 ${sign(c.n1-c.n0)}），
+      其中 <b>${pct(c.n1?c.born/c.n1:null,0)}</b> 是這段期間才成立的。
+      這裡的「撐到期末」包含成立多年的老公司，比率會高於上方新設公司的存活率。
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>世代存活曲線</h3>
+    <p class="cap">每條線是一個設立年份的世代；橫軸為成立後滿幾年，縱軸為 KM 存活率</p>
+    <div class="scroll-x">${multiLine(series)}</div>
+    <div class="note">顏色由淺到深代表世代由早到晚。曲線在風險集少於 ${d.min_risk} 家時截斷，
+      最新世代觀察期短，曲線自然較短。</div>
+  </div>
+
+  <div class="card">
+    <h3>各世代存活率</h3>
+    <div class="tw"><table><thead><tr>
+      <th>設立年</th><th>家數</th><th>滿 1 年</th><th>滿 3 年</th><th>滿 5 年</th>
+      <th>滿 10 年</th><th>最長可估</th></tr></thead><tbody>
+      ${d.cohorts.slice().reverse().map(co=>{
+        const at=n=>co.points[n]?pct(co.points[n].rate,1):'–';
+        const last=co.points[co.points.length-1];
+        return `<tr><td class="t num">${co.year}</td><td class="num">${fmt(co.size)}</td>
+          <td class="num">${at(1)}</td><td class="num">${at(3)}</td>
+          <td class="num">${at(5)}</td><td class="num">${at(10)}</td>
+          <td class="num">${last&&last.age?`滿 ${last.age} 年 ${pct(last.rate,1)}`:'–'}</td></tr>`;
+      }).join('')}</tbody></table></div>
+  </div>`;
+}
+
+// ── P3 進退場動態 ─────────────────────────────────
+async function P3(el){
+  const d=await api('flow');
+  const ys=d.yearly, ms=d.monthly;
+  const last=ys[ys.length-1]||{};
+  const rated=ys.filter(y=>y.churn!=null);
+  const avgChurn=rated.length ? rated.reduce((s,y)=>s+y.churn,0)/rated.length : null;
+  el.innerHTML=`
+  <div class="kpis">
+    ${kpiBox(`${last.year} 進入率`, pctv(last.entry_rate), '新設 ÷ 期初存量')}
+    ${kpiBox(`${last.year} 退出率`, pctv(last.exit_rate), '退場 ÷ 期初存量')}
+    ${kpiBox(`${last.year} 淨增`, sign(last.net), '新設 − 退場',
+        (last.net>=0?'up':'dn'))}
+    ${kpiBox('平均進出強度', pctv(avgChurn), '（新設＋退場）÷ 期初存量')}
+  </div>
+
+  <div class="card">
+    <h3>進入率與退出率</h3>
+    <p class="cap">${esc(scope())}｜兩者的差距就是存量的擴張（或收縮）速度</p>
+    <div class="legend">
+      <span><i style="background:var(--pos)"></i>進入率</span>
+      <span><i style="background:var(--neg)"></i>退出率</span></div>
+    <div class="scroll-x">${rateChart(ys)}</div>
+    ${insightP3(ys,avgChurn)}
+  </div>
+
+  <div class="card">
+    <h3>近五年月度進出</h3>
+    <p class="cap">上方新設、下方退場，資料至 ${d.data_end}；可看出季節性與突發事件</p>
+    <div class="scroll-x">${divergingBars(
+      ms.map(m=>({k:m.ym.slice(2),a:m.new,b:m.exit})),
+      {la:'新設',lb:'退場',w:Math.max(860,ms.length*17),h:250})}</div>
+  </div>
+
+  <div class="card">
+    <h3>年度動態明細</h3>
+    <div class="tw"><table><thead><tr>
+      <th>年度</th><th>期初存量</th><th>新設</th><th>退場</th><th>淨增</th>
+      <th>進入率</th><th>退出率</th><th>進出強度</th></tr></thead><tbody>
+      ${ys.slice().reverse().map(y=>`<tr><td class="t num">${y.year}</td>
+        <td class="num">${y.base!=null?fmt(y.base):'–'}</td>
+        <td class="num" style="color:var(--pos)">${fmt(y.new)}</td>
+        <td class="num" style="color:var(--neg)">${fmt(y.exit)}${y.exit_partial?'*':''}</td>
+        <td class="num">${sign(y.net)}</td><td class="num">${pctv(y.entry_rate)}</td>
+        <td class="num">${pctv(y.exit_rate)}</td><td class="num">${pctv(y.churn)}</td></tr>`
+      ).join('')}</tbody></table></div>
+    <div class="note">${S.meta.min_year} 年沒有可靠的期初存量（${S.meta.min_year-1} 年底無法回推），
+      不計算比率；* 該年退場只含 2–12 月。</div>
+  </div>`;
+}
+function rateChart(ys){
+  const W=860,H=250,m={t:16,r:16,b:30,l:52},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const vals=ys.flatMap(y=>[y.entry_rate,y.exit_rate]).filter(v=>v!=null);
+  if(!vals.length) return '<div class="loading">沒有資料</div>';
+  const mx=niceMax(Math.max(...vals));
+  const X=i=>m.l+(ys.length<2?iw/2:i*iw/(ys.length-1)), Y=v=>m.t+ih-v/mx*ih;
+  let s=svgEl(W,H);
+  yTicks(mx).forEach(t=>{
+    s+=`<line class="gridline" x1="${m.l}" y1="${Y(t)}" x2="${W-m.r}" y2="${Y(t)}"/>`;
+    s+=`<text class="axis-t" x="${m.l-8}" y="${Y(t)+4}" text-anchor="end">${t.toFixed(0)}%</text>`;});
+  [['entry_rate',cssv('--pos')],['exit_rate',cssv('--neg')]].forEach(([f,c])=>{
+    const pts=ys.map((y,i)=>y[f]!=null?`${X(i)},${Y(y[f])}`:null).filter(Boolean).join(' ');
+    s+=`<polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"
+         points="${pts}"/>`;
+    ys.forEach((y,i)=>{ if(y[f]!=null)
+      s+=`<circle cx="${X(i)}" cy="${Y(y[f])}" r="3.5" fill="${c}"
+           stroke="var(--surface-2)" stroke-width="2"/>`;});
+  });
+  ys.forEach((y,i)=>{
+    const step=Math.ceil(ys.length/12);
+    if(i%step===0||i===ys.length-1)
+      s+=`<text class="axis-t" x="${X(i)}" y="${H-8}" text-anchor="middle">${y.year}</text>`;
+    s+=`<rect class="hit" x="${X(i)-iw/ys.length/2}" y="${m.t}" width="${iw/ys.length}"
+         height="${ih}" data-tip="${esc(JSON.stringify({t:y.year+' 年',rows:[
+           [cssv('--pos'),'進入率',pctv(y.entry_rate)],
+           [cssv('--neg'),'退出率',pctv(y.exit_rate)],
+           ['','淨增',sign(y.net)]]}))}"/>`;
+  });
+  return s+'</svg>';
+}
+function insightP3(ys,avgChurn){
+  const l=ys[ys.length-1]; if(!l||l.entry_rate==null) return '';
+  const hot=ys.filter(y=>y.churn!=null).sort((a,b)=>b.churn-a.churn)[0];
+  const gap=l.entry_rate-l.exit_rate;
+  const state = gap>0 ? `進入率高於退出率 ${gap.toFixed(1)} 個百分點，存量仍在增加`
+              : gap<0 ? `退出率高於進入率 ${(-gap).toFixed(1)} 個百分點，存量在減少`
+              : '進入率與退出率相當，存量持平';
+  return `<div class="insight">
+    ${l.year} 年進入率 <b>${pctv(l.entry_rate)}</b>、退出率 <b>${pctv(l.exit_rate)}</b>，
+    ${state}。觀察期內平均進出強度 <b>${pctv(avgChurn)}</b>
+    ${hot?`，其中 <b>${hot.year}</b> 年最高（${pctv(hot.churn)}）`:''}。
+    進出強度是「新設＋退場」除以期初存量，衡量資源重新配置的劇烈程度；
+    快速擴張和高度淘汰都會推高它，要搭配進入率與退出率一起看。
+    解散登記常晚於實際歇業，${l.year} 年的退出率日後可能上修。</div>`;
+}
+
+// ── P4 產業比較矩陣 ───────────────────────────────
+async function P4(el){
+  const d=await api('matrix');
+  const items=d.items.filter(i=>i.cagr!=null&&i.survival_5y!=null);
+  // 用中位數當分界：平均數會被極端的小產業拉走
+  const mx=median(items.map(i=>i.cagr)), my=median(items.map(i=>i.survival_5y));
+  const pts=items.map(i=>({
+    k:i.name, x:i.cagr, y:i.survival_5y*100, r:i.alive,
+    tip:{t:i.name, rows:[
+      [cssv('--pos'),'目前存續',fmt(i.alive)],
+      ['','稅籍營業中',fmt(i.operating)+`（${pctv(i.operating_rate)}）`],
+      ['','其中停業中',fmt(i.suspended)+`（${pctv(i.suspend_rate)}）`],
+      ['',`${d.year_base}–${d.year_now} CAGR`,pctv(i.cagr)],
+      ['','5 年存活率',pct(i.survival_5y,1)],
+      ['','',ci95(i.survival_5y,i.survival_5y_se)],
+      ['',`近 5 年新設`,fmt(i.new_5y)+`（進入率 ${pctv(i.entry_rate)}）`],
+      ['',`近 5 年退場`,fmt(i.exit_5y)+`（退出率 ${pctv(i.exit_rate)}）`],
+      ['',`${d.year_base} 年底存量（分母）`,fmt(i.alive_base)],
+      ['',`${capName()}中位數`,money(i.capital_median)]]}}));
+  const quad={rt:0,lt:0,rb:0,lb:0};
+  items.forEach(i=>quad[(i.cagr>=mx?'r':'l')+(i.survival_5y>=my?'t':'b')]++);
+  el.innerHTML=`
+  <div class="card">
+    <h3>成長 × 存活 矩陣</h3>
+    <p class="cap">橫軸：${d.year_base}–${d.year_now} 年底存量的年複合成長率｜
+      縱軸：2013 年後設立者的五年存活率（KM）｜泡泡大小：目前存續家數。虛線為各產業的中位數。<br>
+      一家${unitName()}會出現在它登記的每個產業，所以各產業家數加總會大於總數。
+      進入率／退出率的分母都是 ${d.year_base} 年底存量，高成長產業的進入率可以超過 100%。</p>
+    <div class="scroll-x">${scatter(pts,{
+      mx, my:my*100, xlab:`存量年複合成長率（%）`, ylab:'五年存活率（%）',
+      fx:v=>v.toFixed(0)+'%', fy:v=>v.toFixed(0)+'%',
+      quads:[{x:'l',y:'t',t:'成長慢・存活高'},{x:'r',y:'t',t:'成長快・存活高'},
+             {x:'l',y:'b',t:'成長慢・存活低'},{x:'r',y:'b',t:'成長快・存活低'}]})}</div>
+    <div class="insight">
+      以各產業中位數（CAGR <b>${pctv(mx)}</b>、五年存活率 <b>${pct(my,1)}</b>）切分：
+      成長快且存活高 <b>${quad.rt}</b> 個、成長快但存活低 <b>${quad.rb}</b> 個、
+      成長慢但存活高 <b>${quad.lt}</b> 個、成長慢且存活低 <b>${quad.lb}</b> 個。
+      共列入 <b>${fmt(items.length)}</b> 個產業（登記 ${d.min_group} 家以上、且有足夠觀察期）。
+      這裡衡量的是登記家數，不是營收或獲利；家數成長快也可能代表進入門檻低、競爭激烈。
+      樣本小的產業估計誤差大，滑過泡泡可看 95% 信賴區間。
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>產業排行</h3>
+    <p class="cap">點欄位標題可排序</p>
+    <div class="tw"><table id="mtx"><thead><tr>
+      <th data-s="name">產業</th><th data-s="alive">目前存續</th>
+      <th data-s="cagr">5 年 CAGR</th><th data-s="survival_5y">5 年存活率</th>
+      <th data-s="survival_5y_se">±（95%）</th>
+      <th data-s="new_5y">近 5 年新設</th><th data-s="entry_rate">進入率</th>
+      <th data-s="exit_5y">近 5 年退場</th><th data-s="exit_rate">退出率</th>
+      <th data-s="operating_rate">實質營運率</th>
+      <th data-s="suspend_rate">停業率</th>
+      <th data-s="capital_median">${capName()}中位數</th>
+    </tr></thead><tbody></tbody></table></div>
+  </div>`;
+  let sortKey='alive', asc=false;
+  const draw=()=>{
+    const rows=items.slice().sort((a,b)=>{
+      const x=a[sortKey], y=b[sortKey];
+      if(typeof x==='string') return asc?x.localeCompare(y):y.localeCompare(x);
+      return asc?(x??-1e9)-(y??-1e9):(y??-1e9)-(x??-1e9);});
+    const mxA=Math.max(...rows.map(r=>r.alive));
+    $('#mtx tbody').innerHTML=rows.map(r=>`<tr>
+      <td class="t">${esc(r.name)}</td>
+      <td class="num bar-cell"><i style="width:${r.alive/mxA*100}%"></i><span>${fmt(r.alive)}</span></td>
+      <td class="num" style="color:${r.cagr>=0?'var(--pos)':'var(--neg)'}">${pctv(r.cagr)}</td>
+      <td class="num">${pct(r.survival_5y,1)}</td>
+      <td class="num" style="color:var(--ink-3)">${r.survival_5y_se!=null?(1.96*r.survival_5y_se*100).toFixed(1):'–'}</td>
+      <td class="num">${fmt(r.new_5y)}</td>
+      <td class="num">${pctv(r.entry_rate)}</td>
+      <td class="num">${fmt(r.exit_5y)}</td>
+      <td class="num" style="color:${r.exit_rate>=30?'var(--neg)':'inherit'}">${pctv(r.exit_rate)}</td>
+      <td class="num" style="color:${r.operating_rate<80?'var(--neg)':'inherit'}">${pctv(r.operating_rate)}</td>
+      <td class="num" style="color:${r.suspend_rate>=10?'var(--neg)':'inherit'}">${pctv(r.suspend_rate)}</td>
+      <td class="num">${money(r.capital_median)}</td></tr>`).join('');
+  };
+  $('#mtx thead').onclick=e=>{
+    const th=e.target.closest('th[data-s]'); if(!th) return;
+    const k=th.dataset.s; asc = (k===sortKey)?!asc:false; sortKey=k; draw();};
+  draw();
+}
+
+// ── P5 地理分布 ───────────────────────────────────
+async function P5(el){
+  const d=await api('geo');
+  const cs=d.cities, pop=S.meta.has_population;
+  const top=cs[0]||{};
+  const top3=cs.slice(0,3).reduce((s,c)=>s+c.share,0);
+  const conc = d.hhi>2500?'高度集中':d.hhi>1500?'中度集中':'相對分散';
+  // 只比較估計夠精確的縣市（95% CI 半寬 ≤ 2 個百分點），避免小縣市靠運氣排第一
+  const ranked=cs.filter(c=>c.survival_5y!=null&&c.survival_5y_se!=null&&1.96*c.survival_5y_se<=0.02)
+                .sort((a,b)=>b.survival_5y-a.survival_5y);
+  const best=ranked[0];
+  const topRank=ranked.findIndex(c=>c.city===top.city)+1;
+  const dens=pop?cs.filter(c=>c.per_10k!=null).sort((a,b)=>b.per_10k-a.per_10k)[0]:null;
+  el.innerHTML=`
+  <div class="kpis">
+    ${kpiBox('最大市場', top.city||'–', `${fmt(top.alive)} 家（${pctv(top.share)}）`)}
+    ${kpiBox('前三大合計', pctv(top3), '佔全國比重')}
+    ${kpiBox('地理集中度', d.hhi.toFixed(0), `${conc}（縣市占比的 HHI）`)}
+    ${kpiBox('存活率最高', best?best.city:'–',
+        best?`5 年存活率 ${pct(best.survival_5y,1)}（樣本足夠者）`:'')}
+    ${dens?kpiBox('密度最高', dens.city, `每萬人 ${dens.per_10k.toFixed(1)} 家`):''}
+  </div>
+
+  <div class="card">
+    <h3>各縣市目前存續家數</h3>
+    <p class="cap">${esc(scope())}</p>
+    <div class="scroll-x">${hBars(cs.map(c=>({
+      k:c.city, v:c.alive,
+      tip:{t:c.city, rows:[
+        [cssv('--pos'),'目前存續',fmt(c.alive)],
+        ['','佔比',pctv(c.share)],
+        ...(pop?[['','每萬人家數',c.per_10k!=null?c.per_10k.toFixed(1):'–']]:[]),
+        ['','5 年 CAGR',pctv(c.cagr)],
+        ['','5 年存活率',pct(c.survival_5y,1)],
+        ['','實質營運率',pctv(c.operating_rate)],
+        ['','停業率',pctv(c.suspend_rate)],
+        ['','近 5 年新設',fmt(c.new_5y)],
+        ['','近 5 年退場',fmt(c.exit_5y)]]}
+    })),{rowH:26,l:76})}</div>
+    <div class="insight">
+      ${esc(top.city||'')} 以 <b>${fmt(top.alive)}</b> 家居首，占全國
+      <b>${pctv(top.share)}</b>；前三大縣市合計 <b>${pctv(top3)}</b>。
+      縣市占比的 HHI 為 <b>${d.hhi.toFixed(0)}</b>（${conc}）——這反映的是地理分布，
+      不是產業內的市場集中度，而且人口多的縣市本來就占比高${pop?'，要搭配每萬人家數看':''}。
+      ${best?(best.city===top.city
+        ? `規模最大的 ${esc(top.city)} 五年存活率也是最高（${pct(best.survival_5y,1)}）。`
+        : `五年存活率最高的是 <b>${esc(best.city)}</b>（${pct(best.survival_5y,1)}）；
+           ${esc(top.city||'')} 為 ${pct(top.survival_5y,1)}，在 ${ranked.length} 個樣本足夠的縣市中排第 ${topRank||'–'}。`):''}
+      （只排名五年存活率 95% 信賴區間在 ±2 個百分點以內的縣市。）
+      ${pop?'':`<br><span style="color:var(--ink-3)">在專案根目錄放入 population.json（各縣市人口）即可顯示每萬人家數。</span>`}
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>縣市指標比較</h3>
+    <div class="tw"><table><thead><tr>
+      <th>縣市</th><th>目前存續</th><th>佔比</th>${pop?'<th>每萬人</th>':''}<th>5 年 CAGR</th>
+      <th>5 年存活率</th><th>實質營運率</th><th>停業率</th><th>近 5 年新設</th><th>近 5 年退場</th>
+      <th>${capName()}中位數</th>
+    </tr></thead><tbody>${cs.map(c=>`<tr>
+      <td class="t">${esc(c.city)}</td><td class="num">${fmt(c.alive)}</td>
+      <td class="num">${pctv(c.share)}</td>
+      ${pop?`<td class="num">${c.per_10k!=null?c.per_10k.toFixed(1):'–'}</td>`:''}
+      <td class="num" style="color:${c.cagr>=0?'var(--pos)':'var(--neg)'}">${pctv(c.cagr)}</td>
+      <td class="num">${pct(c.survival_5y,1)}</td>
+      <td class="num" style="color:${c.operating_rate<80?'var(--neg)':'inherit'}">${pctv(c.operating_rate)}</td>
+      <td class="num" style="color:${c.suspend_rate>=10?'var(--neg)':'inherit'}">${pctv(c.suspend_rate)}</td>
+      <td class="num">${fmt(c.new_5y)}</td><td class="num">${fmt(c.exit_5y)}</td>
+      <td class="num">${money(c.capital_median)}</td></tr>`).join('')}</tbody></table></div>
+    ${pop&&d.population_source?`<div class="note">人口資料：${esc(d.population_source)}</div>`:''}
+  </div>`;
+}
+
+// ── P6 資本結構 ───────────────────────────────────
+async function P6(el){
+  const d=await api('capital');
+  const b=d.buckets||[];
+  if(!b.some(x=>x.count||x.cohort)){
+    el.innerHTML=`<div class="card"><div class="note">這個篩選條件下沒有資本額資料。</div></div>`;
+    return; }
+  const tot=b.reduce((s,x)=>s+x.count,0)||1;
+  const trend=d.trend.filter(t=>t.med!=null);
+  el.innerHTML=`
+  <div class="card">
+    <h3>${capName()}級距分布</h3>
+    <p class="cap">${esc(scope())}｜目前存續者依${capName()}分組</p>
+    <div class="scroll-x">${vBars(b.map(x=>({
+      k:x.label, v:x.count,
+      tip:{t:x.label, rows:[
+        [cssv('--pos'),'目前存續',fmt(x.count)],
+        ['','佔比',pctv(x.count/tot*100)],
+        ['','5 年存活率',pct(x.survival_5y,1)]]}
+    })),{h:260,b:44,rotate:true})}</div>
+    <div class="note">${esc(d.note||'')}</div>
+  </div>
+
+  <div class="card">
+    <h3>資本規模與存活率</h3>
+    <p class="cap">各級距 2013 年後設立者的五年存活率（KM）</p>
+    <div class="scroll-x">${hBars(b.map(x=>({
+      k:x.label, v:(x.survival_5y||0)*100,
+      tip:{t:x.label, rows:[
+        ['','5 年存活率',pct(x.survival_5y,1)],
+        ['','',ci95(x.survival_5y,x.survival_5y_se)],
+        ['','觀察樣本',fmt(x.cohort)+' 家']]}
+    })),{rowH:30,l:104,fmt:d=>d.v?pctv(d.v,1):'樣本不足'})}</div>
+    ${insightP6(b)}
+  </div>
+
+  <div class="card">
+    <h3>新設${unitName()}${capName()}中位數趨勢</h3>
+    <p class="cap">依設立年份分組的${capName()}中位數（目前登記值）</p>
+    <div class="scroll-x">${lineChart(trend.map(t=>({k:t.year,v:t.med})),
+      {label:'資本中位數',color:cssv('--seq-5')})}</div>
+    <div class="note">資本額是目前或消滅時的登記值，不是設立時的資本額。
+      越早設立的世代經過越長的時間，存活者可能已增資，所以早年的中位數會偏高，
+      這條線不能直接解讀為「進入門檻逐年下降」。</div>
+  </div>
+
+  <div class="card">
+    <h3>級距明細</h3>
+    <div class="tw"><table><thead><tr>
+      <th>資本級距</th><th>目前存續</th><th>佔比</th><th>存活分析樣本</th>
+      <th>5 年存活率</th><th>±（95%）</th>
+    </tr></thead><tbody>${b.map(x=>`<tr>
+      <td class="t">${esc(x.label)}</td><td class="num">${fmt(x.count)}</td>
+      <td class="num">${pctv(x.count/tot*100)}</td>
+      <td class="num">${fmt(x.cohort)}</td><td class="num">${pct(x.survival_5y,1)}</td>
+      <td class="num" style="color:var(--ink-3)">${x.survival_5y_se!=null?(1.96*x.survival_5y_se*100).toFixed(1):'–'}</td>
+      </tr>`).join('')}</tbody></table></div>
+  </div>`;
+}
+// 洞察文字依實際資料產生，不預設結論
+function insightP6(b){
+  const v=b.filter(x=>x.survival_5y!=null);
+  if(v.length<2) return `<div class="insight">可估計五年存活率的級距不足兩個，無法比較。</div>`;
+  const lo=v[0], hi=v[v.length-1];
+  const diff=(hi.survival_5y-lo.survival_5y)*100;
+  let ups=0; for(let i=1;i<v.length;i++) if(v[i].survival_5y>v[i-1].survival_5y) ups++;
+  const mono = ups===v.length-1, mostlyUp = ups>=(v.length-1)*0.7;
+  const pattern = diff>2
+      ? (mono ? '資本額越高的級距，五年存活率逐級越高'
+              : mostlyUp ? '整體而言資本額較高的級距存活率較高，但不是每一級都遞增'
+              : '最高與最低級距有差距，但各級距之間沒有一致的方向')
+      : diff<-2 ? '資本額較高的級距，五年存活率反而較低'
+      : '各級距的五年存活率差異不大';
+  return `<div class="insight">
+    <b>${esc(lo.label)}</b> 的五年存活率為 <b>${pct(lo.survival_5y,1)}</b>，
+    <b>${esc(hi.label)}</b> 為 <b>${pct(hi.survival_5y,1)}</b>，
+    相差 <b>${diff.toFixed(1)} 個百分點</b>；${pattern}。<br>
+    解讀時要注意兩點：(1) 資本額是目前的登記值，存活下來的${unitName()}有機會增資而升到較高級距，
+    倒閉的則停在原級距，這會讓高資本級距的存活率被高估；(2) 即使排除這個效果，
+    這也只是相關，不代表把資本額登記高就能提高存活機率。</div>`;
+}
+
+// ── P7 公司明細 ───────────────────────────────────
+async function P7(el){
+  el.innerHTML=`
+  <div class="card">
+    <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+      <input type="text" id="kw" placeholder="搜尋名稱或統一編號…"
+             value="${esc(S.dKeyword)}" style="flex:1;min-width:190px">
+      <select id="sortSel" style="width:auto">
+        <option value="capital_desc">${capName()}（高→低）</option>
+        <option value="capital_asc">${capName()}（低→高）</option>
+        <option value="est_desc">設立日（新→舊）</option>
+        <option value="est_asc">設立日（舊→新）</option>
+        <option value="end_desc">消滅日（新→舊）</option>
+        <option value="name">名稱</option>
+      </select>
+      <button class="btn" id="dl" style="width:auto">匯出 CSV</button>
+    </div>
+    <div id="dlMsg" class="note" style="margin:-4px 0 10px;display:none"></div>
+    <div id="tbl"><div class="loading">載入中…</div></div>
+  </div>`;
+  $('#sortSel').value=S.dSort;
+  const load=async()=>{
+    $('#tbl').innerHTML='<div class="loading">查詢中…</div>';
+    const d=await api('companies','p'+S.dPage+S.dSort+S.dKeyword,
+      {page:S.dPage,page_size:100,sort:S.dSort,keyword:S.dKeyword});
+    const pages=Math.max(1,Math.ceil(d.total/d.page_size));
+    $('#tbl').innerHTML=`
+      <div class="tw"><table><thead><tr>
+        <th>統一編號</th><th>名稱</th><th>負責人</th><th>登記產業</th><th>縣市</th>
+        <th>${capName()}</th><th>狀態</th><th>營運</th><th>設立日</th><th>消滅日</th><th>存續年數</th>
+      </tr></thead><tbody>${d.rows.map(r=>`<tr>
+        <td class="t num">${esc(r['統編'])}</td>
+        <td class="t">${esc(r['名稱'])}</td>
+        <td class="t">${esc(r['負責人']||'')}</td>
+        <td class="t ind-cell" title="${esc(r['產業'])}">${esc(r['產業'])}</td>
+        <td class="t">${esc(r['縣市']||'')}</td>
+        <td class="num">${r['資本額']!=null?money(r['資本額']):'–'}</td>
+        <td class="t" style="color:${/核准/.test(r['狀態']||'')?'var(--pos)':'var(--neg)'}">
+          ${esc(r['狀態']||'')}</td>
+        <td class="t" style="color:${({'營業中':'var(--pos)','停業中':'var(--warn)',
+          '非營業中':'var(--neg)'})[r['稅籍狀態']]||'var(--ink-3)'}">
+          ${esc(r['稅籍狀態']==='稅籍查無'?'—':r['稅籍狀態']||'—')}${
+            r['停業日']?' '+esc(r['停業日']):''}</td>
+        <td class="num">${esc(r['設立日']||'–')}</td>
+        <td class="num">${esc(r['消滅日']||'–')}</td>
+        <td class="num">${r['存續年數']!=null?r['存續年數']+' 年':'–'}</td>
+      </tr>`).join('')}</tbody></table></div>
+      <div class="pager">
+        <span>共 <b class="num">${fmt(d.total)}</b> 家・第 ${S.dPage} / ${fmt(pages)} 頁</span>
+        <button ${S.dPage<=1?'disabled':''} id="pp">上一頁</button>
+        <button ${S.dPage>=pages?'disabled':''} id="pn">下一頁</button>
+      </div>`;
+    const pp=$('#pp'), pn=$('#pn');
+    if(pp) pp.onclick=()=>{S.dPage--; load();};
+    if(pn) pn.onclick=()=>{S.dPage++; load();};
+  };
+  let t=null;
+  $('#kw').oninput=e=>{clearTimeout(t); t=setTimeout(()=>{
+    S.dKeyword=e.target.value.trim(); S.dPage=1; load();},350);};
+  $('#sortSel').onchange=e=>{S.dSort=e.target.value; S.dPage=1; load();};
+  $('#dl').onclick=async()=>{
+    const btn=$('#dl'), msg=$('#dlMsg');
+    btn.disabled=true; btn.textContent='匯出中…';
+    try{
+      const r=await fetch('/api/export',{method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(Object.assign(filters(),{keyword:S.dKeyword,sort:S.dSort}))});
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      const total=+r.headers.get('X-Total-Count'), got=+r.headers.get('X-Exported-Count');
+      const b=await r.blob(), u=URL.createObjectURL(b), a=document.createElement('a');
+      a.href=u; a.download='gcis_export.csv'; a.click(); URL.revokeObjectURL(u);
+      msg.style.display='';
+      msg.style.color = got<total ? 'var(--neg)' : '';
+      msg.textContent = got<total
+        ? `符合條件共 ${fmt(total)} 家，已依目前排序匯出前 ${fmt(got)} 家（單次上限）。請縮小篩選範圍以取得完整資料。`
+        : `已匯出 ${fmt(got)} 家。`;
+    }catch(err){
+      msg.style.display=''; msg.style.color='var(--neg)';
+      msg.textContent='匯出失敗：'+err.message;
+    }finally{ btn.disabled=false; btn.textContent='匯出 CSV'; }
+  };
+  load();
+}
+
+boot().catch(e=>{
+  document.body.innerHTML=`<div class="err" style="margin:40px">
+    ${BOOT_FAIL}<br><span style="color:var(--ink-3)">${esc(e.message)}</span></div>`;
+  console.error(e);
+});
+</script>
+</body>
+</html>
